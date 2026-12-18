@@ -42,8 +42,10 @@ jobs:
           python3 - <<'PY'
           import pathlib, re
           src = pathlib.Path("RealignmentSeparability.lean").read_text(encoding="utf-8")
+          code_only = re.sub(r"/-.*?-/", "", src, flags=re.S)
+          code_only = re.sub(r"--.*", "", code_only)
           for forbidden in ("sorry", "admit", "native_decide", "axiom "):
-              assert forbidden not in src, f"Forbidden token {forbidden!r} found in Lean source"
+              assert forbidden not in code_only, f"Forbidden token {forbidden!r} found in Lean code"
           out = pathlib.Path("audit_out.txt").read_text(encoding="utf-8")
           allowed = {"propext", "Quot.sound"}
           lines = [ln.strip() for ln in out.splitlines() if ln.strip()]
