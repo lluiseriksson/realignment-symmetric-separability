@@ -43,7 +43,7 @@
 \begin{abstract}
 Let $\Dset(m, n)$ denote the set of bipartite quantum states on $\mathbb{C}^m \otimes \mathbb{C}^n$ ($2 \le m \le n$), let $\Dsep(m, n) \subset \Dset(m, n)$ be the subset of separable states, and let $\mu_1(\rho) \ge \dots \ge \mu_{m^2}(\rho) \ge 0$ be the singular values of the realigned matrix $\rho^R \in \mathbb{C}^{m^2 \times n^2}$. For each order $\ell \in \{1, \dots, m^2\}$, consider the elementary symmetric polynomial $M^{[\ell]}(\rho) := e_\ell(\mu_1(\rho), \dots, \mu_{m^2}(\rho))$, together with its separable maximum $B_\ell(m, n) := \max_{\rho \in \Dsep(m, n)} M^{[\ell]}(\rho)$ and its realignment-feasible maximum $\Btilde_\ell(m, n) := \max_{\rho \in \Dset(m, n),\, M^{[1]}(\rho) \le 1} M^{[\ell]}(\rho)$. In 2008, Lupo, Aniello, and Scardicchio conjectured that for every $2 \le \ell \le m^2$ the higher-order criterion $\RC\ell$ ($M^{[\ell]}(\rho) \le B_\ell(m, n)$) is independent of the realignment criterion $\RC$ ($M^{[1]}(\rho) \le 1$), equivalently $B_\ell(m, n) < \Btilde_\ell(m, n)$. In 2011, Li, Poon, and Sze disproved the square case $m = n$ by showing $B_\ell(m, m) = \Btilde_\ell(m, m)$, determined $\Btilde_\ell(m, n)$ outside the gap window $m^3 - m/2 < n < m^3$ (smallest open case $m = 3, n = 26$), and left open both the gap determination of $\Btilde_\ell(m, n)$ and the rectangular separation problem $B_\ell(m, n) < \Btilde_\ell(m, n)$ for $2 \le m < n$.
 
-We resolve both open problems completely across all bipartite dimensions. First, by compressing the maximally entangled $(m, m^3)$ extremizer along $s = m^3 - n$ disjointly supported maximally entangled kernel vectors, we determine $\Btilde_\ell(m, n)$ for every $2 \le m \le n$ and every $1 \le \ell \le m^2$, closing the entire Li-Poon-Sze gap window $m^3 - m/2 < n < m^3$ (and in fact $m^3 - m + 1 \le n \le m^3 - 1$) via a calculus-free cubic polynomial certificate. Second, combining the rank-one plus covariance decomposition of $\rho^R$ with rank-one singular-value interlacing, Schur-concavity of $e_\ell$, a global angle-shift reduction to $t_A = 1/m$, and exact unimodality analysis, we derive a closed-form separable ceiling $\Bub_\ell(m, n)$ and prove unconditionally that $B_\ell(m, n) \le \Bub_\ell(m, n) < \Btilde_\ell(m, n)$ for every rectangular dimension $2 \le m < n$ and every $2 \le \ell \le m^2$. Together with Li, Poon, and Sze (Theorem~2.4), this yields the complete dichotomy: $B_\ell(m, n) < \Btilde_\ell(m, n)$ if and only if $m < n$. Third, we prove that $\Bub_\ell(2, n)$ is exact for all $n \ge 3$ and all $\ell \in \{2, 3, 4\}$, establishing closed-form radical expressions for every entry of Lupo-Aniello-Scardicchio Table~2, and we prove that whenever $\mathbb{C}^m$ admits a symmetric informationally complete pure-state ensemble (SIC-POVM), $B_\ell(m, n) = \Bub_\ell(m, n)$ holds identically for all $n \ge m^2$ and all $2 \le \ell \le m^2$ (verified explicitly for $m = 2$ and the Hesse SIC-POVM at $m = 3$). All algebraic, spectral-polynomial, and rational-witness cores are cross-checked by a zero-float exact rational verifier, 50-digit arbitrary-precision arithmetic, an adversarial test suite, and a pure \texttt{Init}-only Lean~4.36.0 formalization.
+We resolve both open problems completely across all bipartite dimensions. First, by compressing the maximally entangled $(m, m^3)$ extremizer along $s = m^3 - n$ disjointly supported maximally entangled kernel vectors, we determine $\Btilde_\ell(m, n)$ for every $2 \le m \le n$ and every $1 \le \ell \le m^2$, closing the entire Li-Poon-Sze gap window $m^3 - m/2 < n < m^3$ (and in fact $m^3 - m + 1 \le n \le m^3 - 1$) via a calculus-free cubic polynomial certificate. Second, combining the rank-one plus covariance decomposition of $\rho^R$ with rank-one singular-value interlacing, Schur-concavity of $e_\ell$, a global angle-shift reduction to $t_A = 1/m$, and exact unimodality analysis, we derive a closed-form separable ceiling $\Bub_\ell(m, n)$ and prove unconditionally that $B_\ell(m, n) \le \Bub_\ell(m, n) < \Btilde_\ell(m, n)$ for every rectangular dimension $2 \le m < n$ and every $2 \le \ell \le m^2$. Together with Li, Poon, and Sze (Theorem~2.4), this yields the complete dichotomy: $B_\ell(m, n) < \Btilde_\ell(m, n)$ if and only if $m < n$. Third, we prove that $\Bub_\ell(2, n)$ is exact for all $n \ge 3$ and all $\ell \in \{2, 3, 4\}$, establishing closed-form radical expressions for every entry of Lupo-Aniello-Scardicchio Table~2, and we prove that whenever $\mathbb{C}^m$ admits a symmetric informationally complete pure-state ensemble (SIC-POVM), $B_\ell(m, n) = \Bub_\ell(m, n)$ holds identically for all $n \ge m^2$ and all $2 \le \ell \le m^2$ (verified explicitly for $m = 2$ and the Hesse SIC-POVM at $m = 3$). Selected universal integer and combinatorial identities and concrete witness inequalities are formalized in pure \texttt{Init}-only Lean~4.36.0; additional finite-instance algebraic, spectral, and high-precision checks are performed using exact rational and 50-digit Python verification suites.
 \end{abstract}
 
 \section{Introduction and Main Results}
@@ -133,9 +133,9 @@ satisfies $M^{[1]}(\rho_{m,n}^*) = 1$ and attains $M^{[\ell]}(\rho_{m,n}^*) = \B
 
 Our second theorem derives an explicit, closed-form separable upper bound $\Bub_\ell(m, n)$ valid for all bipartite dimensions and proves unconditional strict separation $B_\ell(m, n) \le \Bub_\ell(m, n) < \Btilde_\ell(m, n)$ across every rectangular dimension $2 \le m < n$ and every order $2 \le \ell \le m^2$.
 
-\begin{theorem}[Closed-Form Separable Ceiling and Unconditional Rectangular Separation]
+\begin{theorem}[Closed-Form Separable Upper Bound and Unconditional Rectangular Separation]
 \label{thm:separation}
-Let $2 \le m \le n$ and $2 \le \ell \le m^2$, and set $d := m^2$. For $(t_A, t_B) \in [\frac{1}{m}, 1] \times [\frac{1}{n}, 1]$, define $s_0 := \sqrt{t_A t_B}$, $s_c := \sqrt{(1 - t_A)(1 - t_B)}$, $M := s_0 + s_c$, and
+Let $2 \le m \le n$ and $2 \le \ell \le m^2$, and set $d := m^2$. For $(t_A, t_B) \in [0, 1] \times [0, 1]$, define $s_0 := \sqrt{t_A t_B}$, $s_c := \sqrt{(1 - t_A)(1 - t_B)}$, $M := s_0 + s_c$, and
 \begin{equation}
 \label{eq:Phi-def}
 \Phi_{m,\ell}(t_A, t_B) :=
@@ -152,7 +152,7 @@ t_{m,\ell}^* := \frac{2}{2\ell + c_{m,\ell}^2 + c_{m,\ell}\sqrt{c_{m,\ell}^2 + 4
 \end{equation}
 Then:
 \begin{enumerate}
-\item[(a)] (\emph{Unimodality and Closed-Form Separable Ceiling.}) The function $g_{m,\ell}$ is strictly unimodal on $(0, 1]$ with unique global maximizer $t_{m,\ell}^* \in [\frac{1}{m^2}, 1)$ (satisfying $t_{m,\ell}^* > t_{\mathrm{crit}}(m) := \frac{1}{m^3 + m^2 - m}$, with $t_{m,\ell}^* = \frac{1}{m^2}$ if and only if $\ell = m^2$). Every separable state $\rho \in \Dsep(m, n)$ satisfies
+\item[(a)] (\emph{Unimodality and Closed-Form Separable Upper Bound.}) The function $g_{m,\ell}$ is strictly unimodal on $(0, 1]$ with unique global maximizer $t_{m,\ell}^* \in [\frac{1}{m^2}, \frac{1}{m})$ (satisfying $t_{\mathrm{crit}}(m) := \frac{1}{m^3 + m^2 - m} < \frac{1}{m^2} \le t_{m,\ell}^* < \frac{1}{m}$, with $t_{m,\ell}^* = \frac{1}{m^2}$ if and only if $\ell = m^2$). Every separable state $\rho \in \Dsep(m, n)$ satisfies
 \begin{equation}
 \label{eq:Bub-bound}
 M^{[\ell]}(\rho) \le \Bub_\ell(m, n) := g_{m,\ell}\!\left(\max\!\left\{\frac{1}{n},\, t_{m,\ell}^*\right\}\right).
@@ -174,7 +174,7 @@ For all $2 \le m \le n$ and all $2 \le \ell \le m^2$:
 \label{eq:dichotomy}
 B_\ell(m, n) < \Btilde_\ell(m, n) \iff m < n.
 \end{equation}
-Consequently, for every rectangular system $2 \le m < n$ and every order $2 \le \ell \le m^2$, the criterion $\RC\ell$ (and already the closed-form test $M^{[\ell]}(\rho) \le \Bub_\ell(m, n)$) is strictly independent of $\RC$: for every $2 \le m < n$, the strictly positive definite extremizer $\rho_{m,n}^*$ of Theorem~\ref{thm:gap-closure} (together with a full neighborhood of states with $M^{[1]}(\rho) < 1$, including explicit rational entangled witnesses in $M_6(\mathbb{Q})$ on $(2, 3)$ and compressed rational witnesses on $(3, 26)$) passes $\RC$ while simultaneously violating $M^{[\ell]}(\rho) \le \Bub_\ell(m, n)$ for every $2 \le \ell \le m^2$.
+Consequently, for every rectangular system $2 \le m < n$ and every order $2 \le \ell \le m^2$, the criterion $\RC\ell$ (and already the closed-form test $M^{[\ell]}(\rho) \le \Bub_\ell(m, n)$) is strictly independent of $\RC$: for every $2 \le m < n$, letting $\rho_{m,n}^* \in \Dset(m, n)$ be any extremizer attaining $\Btilde_\ell(m, n)$ simultaneously for all $\ell$, the depolarized perturbation $\rho_\varepsilon := (1 - \varepsilon)\rho_{m,n}^* + \varepsilon \tau_{m,n}$ ($\varepsilon \in (0, 1)$) is strictly positive definite and satisfies $M^{[1]}(\rho_\varepsilon) < 1$; for sufficiently small $\varepsilon > 0$, an open neighborhood of $\rho_\varepsilon$ in $\Dset(m, n)$ passes $\RC$ strictly while simultaneously violating $M^{[\ell]}(\rho) \le \Bub_\ell(m, n)$ for every $2 \le \ell \le m^2$. Concrete finite-precision-free examples include an explicit exact rational state in $M_6(\mathbb{Q})$ on $(2, 3)$ and a rational-weight compressed witness on $(3, 26)$. Conversely, weakly entangled Schmidt-rank-two pure states $|\psi_\eta\rangle = \sqrt{1 - \eta}|00\rangle + \sqrt{\eta}|11\rangle$ (sufficiently small $\eta > 0$) violate $\RC$ while satisfying $\RC\ell$, establishing mutual logical independence between $\RC$ and $\RC\ell$.
 \end{corollary}
 
 Our third theorem shows that the analytical ceiling $\Bub_\ell(m, n)$ is not merely an upper bound: it equals the exact separable constant $B_\ell(m, n)$ for all qubit-qudit systems $m = 2, n \ge 3$ (resolving every entry of Lupo-Aniello-Scardicchio Table~2 in closed radical form) and for all $n \ge m^2$ whenever $\mathbb{C}^m$ admits a symmetric informationally complete pure-state ensemble (SIC-POVM) \cite{Renes2004}.
@@ -211,11 +211,11 @@ B_{m^2}(m, n) = m^{-3m^2/2} (m + 1)^{-(m^2 - 1)/2} \qquad (\forall n \ge m^2).
 \label{fig:separation}
 \end{figure}
 
-Tables~\ref{tab:benchmarks} and~\ref{tab:las-table2} display exact 10-digit benchmark values cross-checked against our 50-digit \texttt{mpmath} reference suite (\nolinkurl{verify/hp_check.py}) and exact rational brackets (\nolinkurl{verify/verify_zero_float.py}), together with a direct comparison against Table~2 of Lupo, Aniello, and Scardicchio \cite{LAS2008}. Figure~\ref{fig:separation} illustrates the separation ratio $\Bub_\ell(m, n) / \Btilde_\ell(m, n)$ across $n$ for $m = 2$ and $m = 3$.
+Tables~\ref{tab:benchmarks} and~\ref{tab:las-table2} display correctly rounded benchmark values (10 decimal places, or 10 significant digits in scientific notation) cross-checked against our 50-digit \texttt{mpmath} reference suite (\nolinkurl{verify/hp_check.py}) and exact rational brackets (\nolinkurl{verify/verify_zero_float.py}), together with a direct comparison against Table~2 of Lupo, Aniello, and Scardicchio \cite{LAS2008}. Figure~\ref{fig:separation} illustrates the separation ratio $\Bub_\ell(m, n) / \Btilde_\ell(m, n)$ across $n$ for $m = 2$ and $m = 3$.
 
 \begin{table}[t]
 \centering
-\caption{Exact benchmark values of $t_{\mathrm{opt}} = \max\{1/n, t_{m,\ell}^*\}$, the closed-form separable ceiling $\Bub_\ell(m, n)$ (Theorem~\ref{thm:separation}), the realignment-feasible maximum $\Btilde_\ell(m, n)$ (Theorem~\ref{thm:gap-closure}), the separation gap $\Delta := \Btilde_\ell(m, n) - \Bub_\ell(m, n)$, and the ratio $\Bub_\ell / \Btilde_\ell$. All numeric entries are rounded from 50-digit \texttt{mpmath} outputs in \nolinkurl{verify/hp_reference.json} and automatically parity-checked by \nolinkurl{verify/check_tex_parity.py}.}
+\caption{Correctly rounded benchmark values (10 decimal places, or 10 significant digits in scientific notation) of $t_{\mathrm{opt}} = \max\{1/n, t_{m,\ell}^*\}$, the closed-form separable upper bound $\Bub_\ell(m, n)$ (Theorem~\ref{thm:separation}), the realignment-feasible maximum $\Btilde_\ell(m, n)$ (Theorem~\ref{thm:gap-closure}), the separation gap $\Delta := \Btilde_\ell(m, n) - \Bub_\ell(m, n)$, and the ratio $\Bub_\ell / \Btilde_\ell$. Every numeric entry is parity-checked by exact round-half-to-even string equality from 45-digit strings in \nolinkurl{verify/hp_reference.json} via \nolinkurl{verify/check_tex_parity.py}.}
 \label{tab:benchmarks}
 \footnotesize
 \setlength{\tabcolsep}{4pt}
@@ -246,7 +246,7 @@ $m$ & $n$ & $\ell$ & $t_{\mathrm{opt}}$ & $\Bub_\ell(m, n)$ & $\Btilde_\ell(m, n
 3 & 27 & 9 & 0.1111111111 & $1.414565611 \times 10^{-9}$ & $2.581174792 \times 10^{-9}$ & $1.166609180 \times 10^{-9}$ & 0.5480317008 \\
 \midrule
 4 & 4 & 2 & 0.2500000000 & 0.4500000000 & 0.4500000000 & 0.0000000000 & 1.0000000000 \\
-4 & 5 & 2 & 0.2000000000 & 0.4532050808 & 0.4549071199 & 0.0017020391 & 0.9962584910 \\
+4 & 5 & 2 & 0.2000000000 & 0.4532050808 & 0.4549071198 & 0.0017020391 & 0.9962584910 \\
 4 & 63 & 2 & 0.1856907215 & 0.4533882181 & 0.4687498698 & 0.0153616517 & 0.9672284673 \\
 4 & 64 & 2 & 0.1856907215 & 0.4533882181 & 0.4687500000 & 0.0153617819 & 0.9672281987 \\
 \bottomrule
@@ -448,7 +448,7 @@ where positivity holds because $3 m^3 - 4 s \ge 3 m^3 - 4(m - 1) > 0$ for all $m
 \[
 2 \sqrt{m}\, n^{3/2} > 2 m^5 - 3 s m^2.
 \]
-Substituting this upper bound on the right-hand side of \eqref{eq:gamma-gt-beta-sq}, we compute the exact difference (formalized in Lean~4 as \texttt{lps\_gap\_closure\_poly\_identity} and \texttt{lps\_gap\_closure\_margin\_pos}):
+Using this strict lower bound on $2\sqrt{m}\, n^{3/2}$ yields an upper bound on the right-hand side of \eqref{eq:gamma-gt-beta-sq}, and we compute the exact difference (formalized in Lean~4 as \texttt{lps\_gap\_closure\_poly\_identity} and \texttt{lps\_gap\_closure\_margin\_pos}):
 \begin{align*}
 &(m^2 - 1)^2 (m^3 - 2s) - \Big[m(m^3 - s)^2 + (m^3 - s) - (2 m^5 - 3 s m^2)\Big] \\
 &\qquad = s (m^2 - m s - 1) \ge s (m^2 - m(m - 1) - 1) = s (m - 1) \ge 1 > 0.
@@ -458,12 +458,12 @@ Thus \eqref{eq:gamma-gt-beta-sq} holds strictly, proving $\gamma > \beta$ for al
 \paragraph{Step 4: Depolarizing mixture.}
 Set $\lambda := \beta/\gamma \in (0, 1)$ and form $\rho_{m,n}^* = \lambda \sigma + (1 - \lambda)\tau_{m,n}$ as in \eqref{eq:rho-lambda}. Because $\sigma \succeq 0$, $\tau_{m,n} \succ 0$, and $1 - \lambda > 0$, $\rho_{m,n}^*$ is strictly positive definite with unit trace. By Lemma~\ref{lem:realign-map}, $\Psi_{\rho_{m,n}^*}(I_m/\sqrt{m}) = (\lambda + 1 - \lambda)\alpha I_n/\sqrt{n} = \alpha I_n/\sqrt{n}$, while on $\Mzero$ we have $\Psi_{\rho_{m,n}^*}|_{\Mzero} = \lambda \Psi_\sigma|_{\Mzero}$. Hence $\rho_{m,n}^{*R}$ has exact singular values $(\alpha, \lambda\gamma, \dots, \lambda\gamma) = (\alpha, \beta, \dots, \beta)$. In particular, $M^{[1]}(\rho_{m,n}^*) = \alpha + (m^2 - 1)\beta = 1$ and $M^{[\ell]}(\rho_{m,n}^*) = e_\ell(\alpha, \beta, \dots, \beta) = \Btilde_\ell(m, n)$ simultaneously for all $\ell \in \{1, \dots, m^2\}$. This completes the proof of Theorem~\ref{thm:gap-closure}. \qed
 
-\section{Proof of \texorpdfstring{Theorem~\ref{thm:separation}}{Theorem 2}: Exact Separable Ceiling and Rectangular Separation}
+\section{Proof of \texorpdfstring{Theorem~\ref{thm:separation}}{Theorem 2}: Closed-Form Separable Upper Bound and Rectangular Separation}
 \label{sec:thm2}
 
 Fix $2 \le m \le n$, $2 \le \ell \le m^2$, and set $d := m^2 \ge 4$.
 
-\subsection{Step 1: Reduction to the two-purity ceiling \texorpdfstring{$\Phi_{m,\ell}(t_A, t_B)$}{Phi(tA, tB)}}
+\subsection{Step 1: Reduction to the two-purity upper bound \texorpdfstring{$\Phi_{m,\ell}(t_A, t_B)$}{Phi(tA, tB)}}
 
 Let $\rho \in \Dsep(m, n)$ have reduced purities $t_A \in [\frac{1}{m}, 1]$ and $t_B \in [\frac{1}{n}, 1]$, and set $s_0 := \sqrt{t_A t_B}$, $s_c := \sqrt{(1 - t_A)(1 - t_B)}$, and $M := s_0 + s_c \le 1$. Let $\mu = (\mu_1, \dots, \mu_d)$ be the ordered singular values of $\rho^R$, and set $S := \sum_{i=2}^d \mu_i$. By Lemma~\ref{lem:cov-interlacing}, $\mu_1 + S \le M$ and $S \le s_c$.
 
@@ -475,29 +475,22 @@ Next, the elementary symmetric polynomial $e_\ell$ is Schur-concave on $\mathbb{
 \[
 e_\ell(M - S, \mu_2, \dots, \mu_d) \le e_\ell\big(M - (d - 1)b,\, b, \dots, b\big).
 \]
-Now compare $S$ against the threshold $\frac{d - 1}{d} M$:
-\begin{itemize}
-\item If $S \le \frac{d - 1}{d} M$, then $b \le M/d$. Setting $b_{\max} := \min\{s_c/(d - 1), M/d\} \ge b$ and applying Lemma~\ref{lem:esym-mono}(a) gives
+Moreover, since $\mu_1 \ge \mu_2 \ge \dots \ge \mu_d$, we have $S = \sum_{i=2}^d \mu_i \le (d - 1)\mu_1 \le (d - 1)(M - S)$, which automatically forces $S \le \frac{d - 1}{d} M$, i.e., $b \le M/d$. Setting $b_{\max} := \min\{s_c/(d - 1), M/d\} \ge b$ and applying Lemma~\ref{lem:esym-mono}(a) directly yields
 \[
 e_\ell(M - (d - 1)b, b, \dots, b) \le e_\ell(M - (d - 1)b_{\max}, b_{\max}, \dots, b_{\max}) = \psi_M(s_c) = \Phi_{m,\ell}(t_A, t_B).
 \]
-\item If $S > \frac{d - 1}{d} M$, then $s_c \ge S > \frac{d - 1}{d} M$, so $s_0 = M - s_c < M/d$. By Maclaurin's inequality (equivalently Schur-concavity of $e_\ell$ applied to the full vector $(M - S, b, \dots, b)$ of sum $M$),
-\[
-e_\ell(M - S, b, \dots, b) \le \binom{d}{\ell}\left(\frac{M}{d}\right)^\ell = \Phi_{m,\ell}(t_A, t_B).
-\]
-\end{itemize}
-In every case, $M^{[\ell]}(\rho) \le \Phi_{m,\ell}(t_A, t_B)$.
+Thus $M^{[\ell]}(\rho) \le \Phi_{m,\ell}(t_A, t_B)$ for every $\rho \in \Dsep(m, n)$.
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/fig2_unimodal_landscape.pdf}
-\caption{Geometric structure of Theorem~\ref{thm:separation}. (a) Contour plot of $\Phi_{2, 2}(t_A, t_B)$ over $(t_A, t_B) \in [\frac{1}{2}, 1] \times [\frac{1}{3}, 1]$ with angle-shift trajectories $\theta_B - \theta_A = \text{const}$ (dashed white arrows) pushing every interior point onto the left boundary $t_A = \frac{1}{2}$ without decreasing $\Phi_{2, 2}$, culminating at the unique global maximizer $(\frac{1}{2}, t_{2,2}^*)$. (b) Normalized unimodal profiles $g_{m,\ell}(t_B) / \Btilde_\ell(m, m^3)$ versus $t_B$ (log scale), illustrating $t_{\mathrm{crit}}(m) < t_{m,\ell}^*$ and the strict margin below the RC-feasible plateau.}
+\caption{Geometric structure of Theorem~\ref{thm:separation}. (a) Contour plot of $\Phi_{2, 2}(t_A, t_B)$ over $(t_A, t_B) \in [\frac{1}{2}, 1] \times [\frac{1}{3}, 1]$ with feasible piecewise angle-reduction trajectories of Section~\ref{sec:thm2}: dashed white constant-difference curves $\theta_B - \theta_A = \text{const} \le 0$ on $t_B \ge t_A$ (Case~3 and the second move of Case~2) and dash-dotted horizontal constant-$t_B$ segments on $t_B \le \frac{1}{2}$ (Case~1), mapping points onto the left boundary $t_A = \frac{1}{2}$ without decreasing $\Phi_{2, 2}$, culminating at the unique global maximizer $(\frac{1}{2}, t_{2,2}^*)$. (b) Normalized unimodal profiles $g_{m,\ell}(t_B) / \Btilde_\ell(m, m^3)$ versus $t_B$ (log scale), illustrating $t_{\mathrm{crit}}(m) < t_{m,\ell}^*$ and the strict margin below the RC-feasible plateau.}
 \label{fig:landscape}
 \end{figure}
 
 \subsection{Step 2: Global angle-shift reduction to \texorpdfstring{$t_A = 1/m$}{tA = 1/m}}
 
-At a fixed small value of $t_B$, $\Phi_{m,\ell}(t_A, t_B)$ need not be monotone in $t_A$ (for instance, at $m = 3, \ell = 2, t_B = 0.01$, $\Phi_{3,2}(t_A, t_B)$ increases slightly as $t_A$ rises above $1/3$). Nevertheless, we prove that the \emph{global} maximum over the rectangle $[\frac{1}{m}, 1] \times [\frac{1}{n}, 1]$ is always achieved on the left boundary $t_A = \frac{1}{m}$.
+At a fixed value of $t_B > \frac{1}{m}$, $\Phi_{m,\ell}(t_A, t_B)$ need not be monotone in $t_A$: for instance, at $m = 3, \ell = 2, t_B = 0.9$, one has $\Phi_{3,2}(\frac{1}{3}, 0.9) \approx 0.1705880229 < \Phi_{3,2}(0.4, 0.9) \approx 0.1732193846 > \Phi_{3,2}(0.5, 0.9) = \frac{11}{64} = 0.171875$ (verified in both \nolinkurl{hp_check.py} and \nolinkurl{test_adversarial.py}). Nevertheless, we prove that the \emph{global} maximum over the rectangle $[\frac{1}{m}, 1] \times [\frac{1}{n}, 1]$ is always achieved on the left boundary $t_A = \frac{1}{m}$.
 
 Reparameterize $(t_A, t_B) \in [\frac{1}{m}, 1] \times [\frac{1}{n}, 1]$ by angles
 \[
@@ -563,7 +556,11 @@ Moreover, evaluating $Q$ at $\sqrt{m^2 - 1}$ gives
 \[
 Q(\sqrt{m^2 - 1}) = (m^2 - 1) - \frac{(m^2 - \ell)\sqrt{m - 1}}{\sqrt{m^2 - 1}} - (\ell - 1) = (m^2 - \ell)\left(1 - \frac{1}{\sqrt{m + 1}}\right) \ge 0,
 \]
-with equality if and only if $\ell = m^2$ (formalized via \texttt{t\_star\_above\_inv\_m2\_core}), proving $u_* \le \sqrt{m^2 - 1}$, i.e., $t_{m,\ell}^* \ge \frac{1}{m^2}$ with equality if and only if $\ell = m^2$.
+with equality if and only if $\ell = m^2$ (using the integer core \texttt{t\_star\_above\_inv\_m2\_core}), proving $u_* \le \sqrt{m^2 - 1}$, i.e., $t_{m,\ell}^* \ge \frac{1}{m^2}$ with equality if and only if $\ell = m^2$. Furthermore, evaluating $Q$ at $\sqrt{m - 1}$ gives
+\[
+Q(\sqrt{m - 1}) = (m - 1) - \frac{(m^2 - \ell)(m - 1)}{m^2 - 1} - (\ell - 1) = -\frac{m(\ell - 1)}{m + 1} < 0,
+\]
+so $u_* > \sqrt{m - 1}$ and hence $\frac{1}{m^2} \le t_{m,\ell}^* < \frac{1}{m}$.
 
 Finally, because $h'(u) > 0$ on $(0, u_*)$, $h'(u) < 0$ on $(u_*, u_0]$, and $u'(t) < 0$, the chain rule $g_{m,\ell}'(t) = C_{m,\ell} h'(u(t)) u'(t)$ shows that $g_{m,\ell}$ is strictly increasing on $[t_{\mathrm{crit}}(m), t_{m,\ell}^*)$ and strictly decreasing on $(t_{m,\ell}^*, 1]$ (with $g_{m,\ell}(1) = 0$). Combining both branches, $g_{m,\ell}$ is strictly unimodal on $(0, 1]$ with unique global maximizer $t_{m,\ell}^*$ (Figure~\ref{fig:landscape}(b)). Thus the maximum of $g_{m,\ell}(t)$ over $[\frac{1}{n}, 1]$ is achieved uniquely at $t_{\mathrm{opt}} = \max\{\frac{1}{n}, t_{m,\ell}^*\}$, establishing part~(a) of Theorem~\ref{thm:separation}.
 
@@ -588,7 +585,7 @@ taking square roots gives $2\sqrt{(m - 1)(n - 1)} < m + n - 2$, so
 \[
 \big(1 + \sqrt{(m - 1)(n - 1)}\big)^2 = 1 + (m - 1)(n - 1) + 2\sqrt{(m - 1)(n - 1)} < mn.
 \]
-Hence $1 + \sqrt{(m - 1)(n - 1)} < \sqrt{mn}$, proving $\alpha^* > \alpha$. Moreover, since $n \le m^3$, $\alpha = 1/\sqrt{mn} \ge 1/m^2 = 1/d$, so $\hat{\alpha}(t) \ge \alpha^* > \alpha \ge 1/d$. Thus $s_0(t) = M(t)\hat{\alpha}(t) > M(t)/d$, so $g_{m,\ell}(t)$ lies strictly in Branch~1 for every $t \in [\frac{1}{n}, 1]$! By homogeneity of degree $\ell$, $M(t) \le 1$, and strict monotonicity of $e_\ell(1 - (d - 1)b, b, \dots, b)$ in $b$ (Lemma~\ref{lem:esym-mono}(a)) applied to $\beta^* := (1 - \alpha^*)/(d - 1) < (1 - \alpha)/(d - 1) = \beta \le 1/d$,
+Hence $1 + \sqrt{(m - 1)(n - 1)} < \sqrt{mn}$, proving $\alpha^* > \alpha$. Moreover, since $n \le m^3$, $\alpha = 1/\sqrt{mn} \ge 1/m^2 = 1/d$, so $\hat{\alpha}(t) \ge \alpha^* > \alpha \ge 1/d$. Thus $s_0(t) = M(t)\hat{\alpha}(t) > M(t)/d$, so $g_{m,\ell}(t)$ lies strictly in Branch~1 for every $t \in [\frac{1}{n}, 1]$! By homogeneity of degree $\ell$, $M(t) \le 1$, and strict monotonicity of $e_\ell(1 - (d - 1)b, b, \dots, b)$ in $b$ (Lemma~\ref{lem:esym-mono}(a)) applied to $\hat{\beta}(t) := (1 - \hat{\alpha}(t))/(d - 1) \le \beta^* := (1 - \alpha^*)/(d - 1) < (1 - \alpha)/(d - 1) = \beta \le 1/d$,
 \[
 g_{m,\ell}(t) = M(t)^\ell e_\ell\big(\hat{\alpha}(t), \hat{\beta}(t), \dots, \hat{\beta}(t)\big) \le e_\ell(\alpha^*, \beta^*, \dots, \beta^*) < e_\ell(\alpha, \beta, \dots, \beta) = \Btilde_\ell(m, n).
 \]
@@ -619,9 +616,17 @@ g_{m,\ell}(t) \le \binom{d}{\ell}\left(\frac{M(t)}{d}\right)^\ell < M_0(m)^\ell 
 \end{itemize}
 Because $g_{m,\ell}(t) < \Btilde_\ell(m, n)$ for every $t \in [\frac{1}{n}, 1]$ in both regimes, taking the maximum at $t_{\mathrm{opt}} = \max\{\frac{1}{n}, t_{m,\ell}^*\}$ establishes $\Bub_\ell(m, n) < \Btilde_\ell(m, n)$ unconditionally for all $2 \le m < n$ and all $2 \le \ell \le m^2$. This completes the proof of Theorem~\ref{thm:separation}. \qed
 
-\subsection{Proof of \texorpdfstring{Corollary~\ref{cor:dichotomy}}{Corollary 1.3} and Explicit Rational Witnesses}
+\subsection{Proof of \texorpdfstring{Corollary~\ref{cor:dichotomy}}{Corollary 1.3} and Explicit Witnesses}
 
-The equivalence \eqref{eq:dichotomy} combines Theorem~\ref{thm:separation}(b) (for $m < n$) with Theorem~2.4 of \cite{LPS2011} (for $m = n$). For any $2 \le m < n$, the strictly positive definite extremizer $\rho_{m,n}^*$ of Theorem~\ref{thm:gap-closure} (or Theorem~2.3 of \cite{LPS2011} when $n \le m^3 - m/2$ or $n \ge m^3$) achieves $M^{[1]}(\rho_{m,n}^*) = 1$ and $M^{[\ell]}(\rho_{m,n}^*) = \Btilde_\ell(m, n) > \Bub_\ell(m, n) \ge B_\ell(m, n)$ for every $2 \le \ell \le m^2$. By continuity of singular values, mixing $\rho_{m,n}^*$ with a sufficiently small fraction of $\tau_{m,n}$ yields a full open neighborhood of states with $M^{[1]}(\rho) < 1$ that violate $M^{[\ell]}(\rho) \le \Bub_\ell(m, n)$ for all $2 \le \ell \le m^2$.
+The equivalence \eqref{eq:dichotomy} combines Theorem~\ref{thm:separation}(b) (for $m < n$) with Theorem~2.4 of \cite{LPS2011} (for $m = n$). For any $2 \le m < n$, let $\rho_{m,n}^* \in \Dset(m, n)$ be any extremizer attaining $M^{[1]}(\rho_{m,n}^*) = 1$ and $M^{[\ell]}(\rho_{m,n}^*) = \Btilde_\ell(m, n)$ simultaneously for all $\ell \in \{1, \dots, m^2\}$ (given by Theorem~\ref{thm:gap-closure} for $m^3 - m + 1 \le n \le m^3 - 1$, and by Theorem~2.3 of \cite{LPS2011} for $m < n \le m^3 - m/2$ and $n \ge m^3$; note that for $n \ge m^3$ an extremizer cannot be strictly positive definite, since equality $\Btilde_2 = \binom{d}{2} d^{-2}$ forces $\mu_1 = \dots = \mu_d = 1/d$ and hence orthogonal diagonal blocks $\langle \rho_{ii}, \rho_{jj} \rangle = 0$ for $i \ne j$). For any $\varepsilon \in (0, 1)$, the depolarized perturbation
+\[
+\rho_\varepsilon := (1 - \varepsilon)\rho_{m,n}^* + \varepsilon \tau_{m,n} \in \Dset(m, n)
+\]
+is strictly positive definite ($\rho_\varepsilon \succeq \frac{\varepsilon}{mn} I_{mn} \succ 0$) and, by Lemma~\ref{lem:realign-map} and the triangle inequality for $\|\cdot\|_1$, satisfies
+\[
+M^{[1]}(\rho_\varepsilon) \le (1 - \varepsilon) M^{[1]}(\rho_{m,n}^*) + \varepsilon M^{[1]}(\tau_{m,n}) = 1 - \varepsilon\left(1 - \frac{1}{\sqrt{mn}}\right) < 1.
+\]
+Because $M^{[\ell]}(\rho_{m,n}^*) = \Btilde_\ell(m, n) > \Bub_\ell(m, n) \ge B_\ell(m, n)$ for every $\ell \in \{2, \dots, m^2\}$ and singular values depend continuously on $\rho$, choosing $\varepsilon > 0$ sufficiently small yields a strictly positive definite state $\rho_\varepsilon$ together with an open neighborhood of $\rho_\varepsilon$ in $\Dset(m, n)$ whose elements all satisfy $M^{[1]}(\rho) < 1$ while violating $M^{[\ell]}(\rho) \le \Bub_\ell(m, n)$ for every $2 \le \ell \le m^2$. In the reverse direction, a weakly entangled pure state $|\psi_\eta\rangle := \sqrt{1 - \eta}|00\rangle + \sqrt{\eta}|11\rangle$ ($\eta \in (0, \frac{1}{2})$) has realignment singular values $(1 - \eta, \eta, \sqrt{\eta(1 - \eta)}, \sqrt{\eta(1 - \eta)}, 0, \dots, 0)$, so $M^{[1]} = 1 + 2\sqrt{\eta(1 - \eta)} > 1$ (violating $\RC$), whereas $M^{[\ell]} = O(\eta) \to 0$ as $\eta \to 0^+$ for all $\ell \ge 2$, falling strictly below $B_\ell(m, n) > 0$. Thus $\RC$ and $\RC\ell$ are mutually logically independent for every $2 \le m < n$ and $2 \le \ell \le m^2$.
 
 To provide concrete, finite-precision-free witnesses in the two headline benchmark dimensions $(2, 3)$ and $(3, 26)$:
 \begin{enumerate}
@@ -633,8 +638,20 @@ with exact rational weights $(s_1, s_2, s_3) = (\frac{197}{1000}, \frac{409}{600
 \[
 M^{[1]}(\rho_{\mathrm{rat}}^{(2,3)}) = \frac{1}{\sqrt{6}} + \frac{591}{1000} \approx 0.9992482905 < 1,
 \]
-yet violating $B_\ell(2, 3)$ strictly for all three orders: $M^{[2]} \approx 0.3577017397 > 0.3468564717$, $M^{[3]} \approx 0.0551764967 > 0.0524887023$, and $M^{[4]} \approx 0.0031212105 > 0.0029099044$ (certified purely in integer and rational arithmetic in \nolinkurl{verify_zero_float.py} and the Lean~4 theorems \nolinkurl{witness_2x3_rational_rc_pass} and \nolinkurl{witness_2x3_rational_violates_rc234}).
-\item \emph{Compressed rational-weight witness in the Li-Poon-Sze gap at $(3, 26)$.} Taking $\lambda_{\mathrm{rat}} := \frac{9983}{10000}$ in \eqref{eq:rho-lambda} at $(m, n) = (3, 26)$ gives exact singular values $(1/\sqrt{78}, \beta_{\mathrm{rat}}, \dots, \beta_{\mathrm{rat}})$ with $\beta_{\mathrm{rat}} = \frac{9983}{10000}\frac{5}{26\sqrt{3}}$, satisfying $M^{[1]} \approx 0.9999488938 < 1$ (certified in Lean~4 as \nolinkurl{witness_3x26_rational_rc_pass}) while strictly violating $\Bub_\ell(3, 26)$ for every order $\ell \in \{2, 3, \dots, 9\}$ (for instance $M^{[2]} \approx 0.4443964843 > 0.4230028062$ and $M^{[9]} \approx 2.579464 \times 10^{-9} > 1.414566 \times 10^{-9}$).
+yet violating $B_\ell(2, 3)$ strictly for all three orders: $M^{[2]} \approx 0.3577017397 > 0.3468564717$, $M^{[3]} \approx 0.0551764967 > 0.0524887023$, and $M^{[4]} \approx 0.0031212105 > 0.0029099044$ (with entrywise matrix minors and characteristic polynomial verified in \nolinkurl{verify/verify_zero_float.py}, and the resulting scalar RC-pass and $\RC2, \RC3, \RC4$ violation inequalities formalized in Lean~4 as \nolinkurl{witness_2x3_rational_rc_pass} and \nolinkurl{witness_2x3_rational_violates_rc234}).
+\item \emph{Rational-weight compressed witness in the Li-Poon-Sze gap at $(3, 26)$.} Taking the rational mixing weight $\lambda_{\mathrm{rat}} := \frac{9983}{10000}$ in \eqref{eq:rho-lambda} at $(m, n) = (3, 26)$ (for any co-isometry $W$ with kernel $\operatorname{span}\{|u_0\rangle\}$, whose matrix entries need not be rational) produces a strictly positive definite state with exact realignment singular values $(a, b, \dots, b)$, where $a := 1/\sqrt{78}$ and $b := \frac{9983}{10000}\frac{5}{26\sqrt{3}} = \frac{49915}{260000\sqrt{3}}$. It satisfies $M^{[1]} = a + 8 b \approx 0.9999488938 < 1$ (formalized in Lean~4 as \nolinkurl{witness_3x26_rational_rc_pass}). To certify simultaneous strict violation of $\Bub_\ell(3, 26)$ for every order $\ell \in \{2, \dots, 9\}$ in pure rational arithmetic, note first that $78 \cdot 277^2 = 5984862 < 6250000 = 2500^2$ and $3 \cdot (277 \cdot 260000)^2 < (49915 \cdot 2500)^2$, so $a > \frac{277}{2500}$ and $b > \frac{277}{2500}$, whence
+\[
+M^{[\ell]} > \binom{9}{\ell}\left(\frac{277}{2500}\right)^\ell \qquad (\forall \ell \in \{2, \dots, 9\}).
+\]
+On the other hand, by Theorem~\ref{thm:separation}(a), $t_{\mathrm{opt}} = \max\{\frac{1}{26}, t_{3,\ell}^*\} = t_{3,\ell}^* \ge \frac{1}{9}$, so $\hat{\alpha}(t_{\mathrm{opt}}) \ge \frac{1}{1 + \sqrt{2 \cdot 8}} = \frac{1}{5}$ and $\hat{\beta}(t_{\mathrm{opt}}) \le \frac{1}{10}$. By Lemma~\ref{lem:esym-mono}(a),
+\[
+\Bub_\ell(3, 26) \le e_\ell\!\left(\frac{1}{5}, \frac{1}{10}, \dots, \frac{1}{10}\right) = \binom{9}{\ell} 10^{-\ell}\left(1 + \frac{\ell}{9}\right).
+\]
+Finally, for every $\ell \in \{2, \dots, 9\}$, the binomial expansion gives
+\[
+\left(\frac{277}{250}\right)^\ell = \left(1 + \frac{27}{250}\right)^\ell \ge 1 + \frac{27}{250}\ell + \binom{\ell}{2}\left(\frac{27}{250}\right)^2 > 1 + \frac{\ell}{9}
+\]
+(since $\frac{27}{250} + \frac{1}{2}(\frac{27}{250})^2 = \frac{14229}{125000} > \frac{1}{9}$ and $\binom{\ell}{2} \ge \frac{\ell}{2}$ for all $\ell \ge 2$). This certifies $M^{[\ell]} > \Bub_\ell(3, 26)$ simultaneously for all $\ell \in \{2, \dots, 9\}$ (for instance $M^{[2]} \approx 0.4443964843 > 0.4230028062$ and $M^{[9]} \approx 2.579464 \times 10^{-9} > 1.414566 \times 10^{-9}$), and the underlying integer inequalities are formalized in Lean~4 as \nolinkurl{witness_3x26_rational_violates_all_orders}.
 \end{enumerate}
 
 \section{Proof of \texorpdfstring{Theorem~\ref{thm:exact-sic}}{Theorem 3}: Exact Qubit-Qudit Constants and SIC-POVM Saturation}
@@ -669,13 +686,13 @@ Define the real symmetric $m^2 \times m^2$ matrix
 \label{eq:H-sic}
 H := \sqrt{g}\, J_{m^2} + (1 - \sqrt{g})\, I_{m^2}.
 \end{equation}
-Its eigenvalues are $1 + (m^2 - 1)\sqrt{g} > 0$ (multiplicity~$1$) and $1 - \sqrt{g} > 0$ (multiplicity $m^2 - 1$), and its diagonal entries all equal~$1$. Consequently, for every $n \ge m^2$, $H$ is the Gram matrix $H_{jk} = \langle b_j | b_k \rangle$ of $m^2$ unit vectors $|b_1\rangle, \dots, |b_{m^2}\rangle \in \mathbb{C}^{m^2} \hookrightarrow \mathbb{C}^n$. The corresponding squared-overlap matrix is
+Its eigenvalues on the two orthogonal invariant subspaces are $1 + (m^2 - 1)\sqrt{g} > 0$ on $\mathbb{C}\mathbf{1}_{m^2}$ and $1 - \sqrt{g} > 0$ on $\mathbf{1}_{m^2}^\perp$ (which coincide at $1$ when $g = 0$), and its diagonal entries all equal~$1$. Consequently, for every $n \ge m^2$, $H$ is the Gram matrix $H_{jk} = \langle b_j | b_k \rangle$ of $m^2$ unit vectors $|b_1\rangle, \dots, |b_{m^2}\rangle \in \mathbb{C}^{m^2} \hookrightarrow \mathbb{C}^n$. The corresponding squared-overlap matrix is
 \[
 G_B = G_B^T = g J_{m^2} + (1 - g) I_{m^2},
 \]
-which commutes with $G_A$ and has eigenvalues $1 + (m^2 - 1) g = m^2 t_B$ (on $\mathbf{1}_{m^2}$) and $1 - g = \frac{m^2(1 - t_B)}{m^2 - 1}$ (on $\mathbf{1}_{m^2}^\perp$, multiplicity $m^2 - 1$). Therefore, by \eqref{eq:gram-product}, the eigenvalues of $\frac{1}{m^4} G_A G_B$ are:
+which commutes with $G_A$ and acts as $1 + (m^2 - 1) g = m^2 t_B$ on $\mathbb{C}\mathbf{1}_{m^2}$ and as $1 - g = \frac{m^2(1 - t_B)}{m^2 - 1}$ on $\mathbf{1}_{m^2}^\perp$. Therefore, by \eqref{eq:gram-product}, the eigenvalues of $\frac{1}{m^4} G_A G_B$ are:
 \begin{itemize}
-\item On $\mathbf{1}_{m^2}$ (multiplicity~$1$): $\dfrac{m \cdot m^2 t_B}{m^4} = \dfrac{t_B}{m} = s_0(t_B)^2$.
+\item On $\mathbb{C}\mathbf{1}_{m^2}$ (multiplicity~$1$): $\dfrac{m \cdot m^2 t_B}{m^4} = \dfrac{t_B}{m} = s_0(t_B)^2$.
 \item On $\mathbf{1}_{m^2}^\perp$ (multiplicity $m^2 - 1$):
 \[
 \frac{m}{m + 1} \cdot \frac{m^2(1 - t_B)}{m^4(m^2 - 1)} = \frac{1 - t_B}{m(m + 1)(m^2 - 1)} = \frac{(m - 1)(1 - t_B)}{m(m^2 - 1)^2} = \left(\frac{s_c(t_B)}{m^2 - 1}\right)^2.
@@ -689,13 +706,13 @@ Together with the upper bound $B_\ell(m, n) \le \Bub_\ell(m, n)$ of Theorem~\ref
 \[
 B_{m^2}(m, n) = m^{-3/2} \left(m^{-3/2} (m + 1)^{-1/2}\right)^{m^2 - 1} = m^{-3m^2/2} (m + 1)^{-(m^2 - 1)/2}.
 \]
-Explicit SIC-POVM ensembles in $m = 2$ (tetrahedral qubit states) and $m = 3$ (the 9-state Hesse SIC-POVM generated by the Weyl-Heisenberg orbit of $(0, 1, -1)^T/\sqrt{2}$) are verified to $< 10^{-13}$ singular-value error in \texttt{verify/hp\_check.py}.
+Both explicit low-dimensional SIC-POVM ensembles are elementary to verify algebraically with $\omega := e^{2\pi i/3}$: for $m = 2$, the four tetrahedral unit vectors $(1, 0)^T$ and $\frac{1}{\sqrt{3}}(1, \sqrt{2}\omega^r)^T$ ($r \in \{0, 1, 2\}$) satisfy $|\langle\psi_j|\psi_k\rangle|^2 = \frac{1}{3}$ for all $j \ne k$ (since $|1 + 2\omega^{r-r'}|^2 = 3$ for $r \ne r'$); for $m = 3$, the nine Hesse unit vectors obtained as the cyclic coordinate shifts of $\frac{1}{\sqrt{2}}(0, 1, -\omega^r)^T$ ($r \in \{0, 1, 2\}$) satisfy $|\langle\psi_j|\psi_k\rangle|^2 = \frac{1}{4}$ for all $j \ne k$ (vectors with the same zero position satisfy $\frac{1}{4}|1 + \omega^{r'-r}|^2 = \frac{1}{4}$, and vectors with distinct zero positions have a single overlapping nonzero coordinate of modulus $\frac{1}{2}$). Independent numerical SVD cross-checks on $(2, 3)$, $(2, 4)$, and $(3, 9)$ also pass to $< 10^{-13}$ in \nolinkurl{verify/hp_check.py}.
 
 \subsection{Proof of \texorpdfstring{Theorem~\ref{thm:exact-sic}(a)}{Theorem 3(a)}: Exact closed-form \texorpdfstring{$B_\ell(2, n)$}{B(2, n)} for all \texorpdfstring{$n \ge 3$}{n >= 3}}
 
 For $m = 2$, the tetrahedral qubit SIC-POVM exists, so Theorem~\ref{thm:exact-sic}(b) already proves $B_\ell(2, n) = \Bub_\ell(2, n) = g_{2,\ell}(t_{2,\ell}^*)$ for all $n \ge 4$ and $\ell \in \{2, 3, 4\}$. Evaluating \eqref{eq:tstar-def} at $m = 2$ ($d = 4$, $c_{2,\ell} = (4 - \ell)/3$) gives:
 \begin{itemize}
-\item $\ell = 2$: $c_{2,2} = \frac{2}{3}$, $t_{2,2}^* = \frac{2}{4 + 4/9 + \frac{2}{3}\sqrt{4/9 + 4}} = \frac{10 - \sqrt{10}}{20} \approx 0.3418861170 > \frac{1}{3}$. Direct substitution into $g_{2,2}(t) = \frac{1}{2}\sqrt{t(1-t)} + \frac{1}{6}(1-t)$ yields $B_2(2, n) = \frac{1 + \sqrt{10}}{12}$ for all $n \ge 4$ (note $\max\{\frac{1}{n}, t_{2,2}^*\} = t_{2,2}^*$ already for $n = 3$).
+\item $\ell = 2$: $c_{2,2} = \frac{2}{3}$, $t_{2,2}^* = \frac{2}{4 + 4/9 + \frac{2}{3}\sqrt{4/9 + 4}} = \frac{10 - \sqrt{10}}{20} \approx 0.3418861170 > \frac{1}{3}$. Direct substitution into the upper-branch formula $g_{2,2}(t) = \frac{1}{2}\sqrt{t(1-t)} + \frac{1}{6}(1-t)$ (valid for all $t \ge t_{\mathrm{crit}}(2) = \frac{1}{10}$) yields $B_2(2, n) = \frac{1 + \sqrt{10}}{12}$ for all $n \ge 4$ (note $\max\{\frac{1}{n}, t_{2,2}^*\} = t_{2,2}^*$ already for $n = 3$).
 \item $\ell = 3$: $c_{2,3} = \frac{1}{3}$, $t_{2,3}^* = \frac{2}{6 + 1/9 + \frac{1}{3}\sqrt{1/9 + 8}} = \frac{55 - \sqrt{73}}{164} \approx 0.2832682698 \in (\frac{1}{4}, \frac{1}{3})$, giving $B_3(2, n) = g_{2,3}(\frac{55 - \sqrt{73}}{164})$ for all $n \ge 4$, while at $n = 3$, $\max\{\frac{1}{3}, t_{2,3}^*\} = \frac{1}{3}$ yields $\Bub_3(2, 3) = g_{2,3}(\frac{1}{3}) = \frac{\sqrt{3}}{243} + \frac{\sqrt{6}}{54}$.
 \item $\ell = 4$: $c_{2,4} = 0$, $t_{2,4}^* = \frac{1}{4}$, giving $B_4(2, n) = g_{2,4}(\frac{1}{4}) = \frac{\sqrt{3}}{576}$ for all $n \ge 4$ (matching \eqref{eq:top-order} at $m = 2$), while at $n = 3$, $\max\{\frac{1}{3}, \frac{1}{4}\} = \frac{1}{3}$ yields $\Bub_4(2, 3) = g_{2,4}(\frac{1}{3}) = \frac{\sqrt{2}}{486}$.
 \end{itemize}
@@ -723,48 +740,49 @@ where $\lambda_2 \ge 0$ holds because $(1 + r)^2 - (3 r^2 + 2 r - 1) = 2(1 - r^2
 \section{Machine Verification Architecture and Scope}
 \label{sec:verification}
 
-To maximize auditability and eliminate silent arithmetic or transcription errors, all algebraic, combinatorial, spectral-polynomial, and witness components of Theorems~\ref{thm:gap-closure}, \ref{thm:separation}, and~\ref{thm:exact-sic} are independently verified across four layers in the accompanying MIT-licensed repository:
+The proofs of Theorems~\ref{thm:gap-closure}, \ref{thm:separation}, and~\ref{thm:exact-sic} and Corollary~\ref{cor:dichotomy} are self-contained analytical proofs presented in Sections~\ref{sec:prelim} through~\ref{sec:thm3}. To guard against arithmetic, algebraic, or transcription errors, selected universal integer and combinatorial identities, concrete witness inequalities, and finite-instance spectral calculations are additionally cross-checked in the accompanying MIT-licensed repository across four distinct components with explicitly delineated scope:
 \begin{enumerate}
-\item \emph{Zero-Float Exact Rational Verifier (\nolinkurl{verify/verify_zero_float.py}).} An AST self-audit confirms \texttt{AST\_AUDIT=(0, 0, 0)}: zero floating-point literals, zero \texttt{float()} calls, and zero imports of \texttt{math}, \texttt{numpy}, \texttt{scipy}, or \texttt{mpmath}. Using only Python \texttt{int} and \texttt{fractions.Fraction} with certified rational square-root brackets ($80$-bit precision), this script certifies: (C1) all $435$ algebraic gap pairs ($2 \le m \le 30$, $1 \le s \le m - 1$) plus $6$ explicit exact rational Gram matrices for $(m, n) \in \{(2, 7), (3, 25), (3, 26), (4, 61), (4, 62), (4, 63)\}$; (C2) all $741$ rectangular pairs ($2 \le m < n \le 40$) plus $59$ strict-gap benchmark cells across Regimes~1 and~2; (C3) exact minimal polynomials and rational brackets for Theorem~\ref{thm:exact-sic}(a) and LAS Table~2 plus $5$ SIC-POVM Gram-product spectra ($m = 2, \dots, 6$); and (C4) the exact $6 \times 6$ rational witness $\rho_{\mathrm{rat}}^{(2,3)} \in M_6(\mathbb{Q})$ (all $6$ leading principal minors positive, exact characteristic polynomial of $\rho^R (\rho^R)^T$, strict $\RC$ pass, strict $\RC2, \RC3, \RC4$ violation) and the rational-weight $(3, 26)$ compressed witness.
-\item \emph{50-Digit Reference Suite (\nolinkurl{verify/hp_check.py}).} Evaluates all $24$ rows of the benchmark dataset (generating \nolinkurl{verify/hp_reference.json}), cross-checks full singular value decompositions of explicit compressed density matrices in Theorem~\ref{thm:gap-closure} at $(2, 7), (3, 25), (3, 26), (4, 63)$ (maximum singular-value error $< 10^{-16}$), and verifies explicit separable achievers for Theorem~\ref{thm:exact-sic} on $(2, 3)$, $(2, 4)$, and the Hesse SIC-POVM on $(3, 9)$ (error $< 10^{-13}$). An automated parity script (\nolinkurl{verify/check_tex_parity.py}) parses the real LaTeX cells of Tables~\ref{tab:benchmarks} and~\ref{tab:las-table2} in \nolinkurl{paper/main.tex} and verifies digit-for-digit agreement against \nolinkurl{verify/hp_reference.json}.
-\item \emph{Adversarial and Negative-Control Test Suite (\nolinkurl{tests/test_adversarial.py}).} Thirteen \texttt{pytest -W error} tests verify negative controls and adversarial stress cases: the zero-float AST audit and rational certificates, square-dimension collapse ($m = n \in \{2, 3, 4\}$), failure of the original Li-Poon-Sze ansatz ($s_2 < 0$) in the gap at $(3, 26)$ and $(4, 63)$, random separable state ensembles on $(2, 3), (2, 4), (3, 4), (3, 9)$ respecting $\Bub_\ell(m, n)$, the global angle-shift reduction to $t_A = 1/m$, and negative partial transpose (NPT) entanglement plus strict $\RC$ satisfaction of both rational witnesses.
-\item \emph{Pure \texttt{Init}-Only Lean~4.36.0 Formalization (\nolinkurl{lean/RealignmentSeparability.lean}).} Compiles cleanly under \nolinkurl{-DwarningAsError=true} with zero \texttt{sorry}, zero \texttt{admit}, zero \nolinkurl{native_decide}, and zero \nolinkurl{Classical.choice}. As audited by \nolinkurl{lean/AuditAxioms.lean}, every theorem depends only on standard kernel axioms $\subseteq \{\texttt{propext}, \texttt{Quot.sound}\}$ (with the three rational-witness theorems using no axioms at all).
+\item \emph{Zero-Float Exact Rational Verifier (\nolinkurl{verify/verify_zero_float.py}).} An AST self-audit confirms \texttt{AST\_AUDIT=(0, 0, 0)}: zero floating-point literals, zero \texttt{float()} calls, and zero imports of \texttt{math}, \texttt{cmath}, \texttt{numpy}, \texttt{scipy}, \texttt{mpmath}, \texttt{decimal}, or \texttt{sympy}. All divisions in numerical calculations operate on \texttt{fractions.Fraction} objects (or exact integer floor division \texttt{//}), avoiding Python \texttt{int / int} floating-point true division. With $80$-bit certified rational square-root brackets, this script verifies finite instances: (C1) all $435$ algebraic gap pairs ($2 \le m \le 30$, $1 \le s \le m - 1$) plus exact rational Gram matrices for $(m, n) \in \{(2, 7), (3, 25), (3, 26), (4, 61), (4, 62), (4, 63)\}$; (C2) all $741$ rectangular pairs ($2 \le m < n \le 40$) plus $59$ strict-gap benchmark cells across Regimes~1 and~2; (C3) minimal polynomials and rational brackets for Theorem~\ref{thm:exact-sic}(a) and LAS Table~2 plus $5$ SIC-POVM Gram-product spectra ($m = 2, \dots, 6$); and (C4) the exact $6 \times 6$ rational witness $\rho_{\mathrm{rat}}^{(2,3)} \in M_6(\mathbb{Q})$ (all $6$ leading principal minors positive, exact characteristic polynomial of $\rho^R (\rho^R)^T$, strict $\RC$ pass, strict $\RC2, \RC3, \RC4$ violation) and the rational-weight $(3, 26)$ witness bounds across $\ell \in \{2, \dots, 9\}$.
+\item \emph{50-Digit Reference and Exact Rounding Parity Suite (\nolinkurl{verify/hp_check.py}, \nolinkurl{verify/check_tex_parity.py}).} Evaluates all $24$ benchmark rows at $50$-digit precision (writing $45$-digit reference strings to \nolinkurl{verify/hp_reference.json}), verifies the non-monotonicity example $\Phi_{3,2}(\frac{1}{3}, 0.9) < \Phi_{3,2}(0.4, 0.9) > \Phi_{3,2}(0.5, 0.9)$, cross-checks full singular value decompositions of explicit compressed density matrices in Theorem~\ref{thm:gap-closure} at $(2, 7), (3, 25), (3, 26), (4, 63)$ (maximum singular-value error $< 10^{-16}$), and verifies explicit separable achievers for Theorem~\ref{thm:exact-sic} on $(2, 3)$, $(2, 4)$, and the Hesse SIC-POVM on $(3, 9)$ (error $< 10^{-13}$). The parity script parses the real LaTeX cells of Tables~\ref{tab:benchmarks} and~\ref{tab:las-table2} and enforces exact round-half-to-even string equality against the $45$-digit reference values, as well as SHA-256 digest matching for all $12$ artifacts in Table~\ref{tab:repro-manifest}.
+\item \emph{Adversarial and Negative-Control Test Suite (\nolinkurl{tests/test_adversarial.py}).} Fourteen \texttt{pytest -W error} tests check negative controls and stress cases: the zero-float AST audit and rational certificates, square-dimension collapse ($m = n \in \{2, 3, 4\}$), failure of the original Li-Poon-Sze ansatz ($s_2 < 0$) in the gap at $(3, 26)$ and $(4, 63)$, random separable state ensembles on $(2, 3), (2, 4), (3, 4), (3, 9)$ respecting $\Bub_\ell(m, n)$, the global angle-shift reduction to $t_A = 1/m$, pointwise non-monotonicity of $\Phi_{3,2}(t_A, 0.9)$ in $t_A$, and negative partial transpose (NPT) entanglement plus strict $\RC$ satisfaction of both witnesses.
+\item \emph{Pure \texttt{Init}-Only Lean~4.36.0 Formalization (\nolinkurl{lean/RealignmentSeparability.lean}).} Formalizes $23$ universal integer and natural-number identities, combinatorial absorption identities, and concrete integer witness certificates (Table~\ref{tab:lean-scope}). The module compiles with warnings treated as errors (\texttt{-DwarningAsError=true}) and contains zero \texttt{sorry}, zero \texttt{admit}, zero \texttt{native\_decide}, and zero \texttt{Classical.choice}; \nolinkurl{lean/AuditAxioms.lean} verifies that every declaration depends only on standard kernel axioms $\subseteq \{\texttt{propext}, \texttt{Quot.sound}\}$ (with the four concrete witness declarations using no axioms).
 \end{enumerate}
 
-Table~\ref{tab:lean-scope} states the exact scope of each of the $22$ Lean~4 theorems honestly: the Lean module formalizes the universal integer, natural-number, combinatorial, polynomial, and rational-witness cores of Theorems~\ref{thm:gap-closure}, \ref{thm:separation}, and~\ref{thm:exact-sic}, while the analytic steps (operator SVD, Hilbert-Schmidt inner products, Courant-Fischer rank-one interlacing, Schur-concavity of $e_\ell$, and real-variable calculus) are proved analytically in full in Sections~\ref{sec:prelim} through~\ref{sec:thm3}.
+The Lean module does \emph{not} formalize operator singular value decompositions, Hilbert-Schmidt inner products, Courant-Fischer interlacing, Schur-concavity of $e_\ell$, differentiation of $h(u)$, circulant Fourier eigenvalues, or full matrix minors; those analytical and finite-dimensional linear-algebra steps are proved in full in Sections~\ref{sec:prelim} through~\ref{sec:thm3} (and numerically/rationally cross-checked on finite instances in Python as detailed above). Table~\ref{tab:lean-scope} records the exact proposition, full hypotheses, manuscript application, and audited axioms of every Lean~4 declaration.
 
 \begin{table}[t]
 \centering
-\caption{Exact verification scope of the $22$ theorems in the pure \texttt{Init}-only Lean~4.36.0 module (warnings treated as errors; zero \texttt{sorry}, \texttt{admit}, or \texttt{native\_decide}). Every theorem is audited by \texttt{AuditAxioms.lean} to depend only on axioms $\subseteq \{\texttt{propext}, \texttt{Quot.sound}\}$ (or no axioms).}
+\caption{Exact propositions, full hypotheses, and audited axioms of all $23$ declarations in \nolinkurl{lean/RealignmentSeparability.lean} (Lean~4.36.0, pure \texttt{Init}-only; \texttt{p,Q} denotes $\{\texttt{propext}, \texttt{Quot.sound}\}$). Analytic consequences drawn from each integer/combinatorial identity are proved in Sections~\ref{sec:prelim} to~\ref{sec:thm3}.}
 \label{tab:lean-scope}
 \scriptsize
-\setlength{\tabcolsep}{2.8pt}
-\begin{tabular}{@{}llll@{}}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{7.4cm}ll@{}}
 \toprule
-Lean theorem name & Manuscript role & Domain & Axioms \\
+Lean declaration & Exact formalized proposition (with full hypotheses) & Used in & Ax. \\
 \midrule
-\texttt{disjoint\_support\_index\_bound} & Thm~\ref{thm:gap-closure}, Step~1 ($tm + a < m^2$) & $\forall m, s, t, a \in \mathbb{N}$ & \texttt{propext}, \texttt{Quot.sound} \\
-\texttt{disjoint\_support\_blocks} & Thm~\ref{thm:gap-closure}, Step~1 (block disjointness) & $\forall m, t_i, a_i \in \mathbb{N}$ & \texttt{propext}, \texttt{Quot.sound} \\
-\texttt{compressed\_gamma\_num\_pos} & Thm~\ref{thm:gap-closure}, Step~2 ($2s < m^3$) & $\forall m \ge 2, s < m$ & \texttt{propext}, \texttt{Quot.sound} \\
-\texttt{fractional\_power\_cubic\_identity} & Thm~\ref{thm:gap-closure}, Step~3 (cubic identity) & $\forall m, s \in \mathbb{Z}$ & \texttt{propext}, \texttt{Quot.sound} \\
-\texttt{fractional\_power\_cubic\_pos} & Thm~\ref{thm:gap-closure}, Step~3 ($2\sqrt{m}n^{3/2}$ bound) & $\forall m \ge 2, 1 \le s < m$ & \texttt{propext}, \texttt{Quot.sound} \\
-\texttt{lps\_gap\_closure\_poly\_identity} & Thm~\ref{thm:gap-closure}, Step~3 ($\gamma > \beta$ identity) & $\forall m, s \in \mathbb{Z}$ & \texttt{propext}, \texttt{Quot.sound} \\
-\texttt{lps\_gap\_closure\_margin\_pos} & Thm~\ref{thm:gap-closure}, Step~3 ($s(m^2-ms-1) \ge 1$) & $\forall m \ge 2, 1 \le s < m$ & \texttt{propext}, \texttt{Quot.sound} \\
-\texttt{rectangular\_alpha\_star\_identity} & Thm~\ref{thm:separation}, Step~4 (Regime~1 identity) & $\forall m, n \in \mathbb{Z}$ & \texttt{propext}, \texttt{Quot.sound} \\
-\texttt{rectangular\_alpha\_star\_strict} & Thm~\ref{thm:separation}, Step~4 ($\alpha^* > \alpha$) & $\forall m < n \in \mathbb{Z}$ & \texttt{propext}, \texttt{Quot.sound} \\
-\texttt{regime2\_alpha0\_strict} & Thm~\ref{thm:separation}, Step~4 ($\alpha_0(m) > 1/m^2$) & $\forall m \ge 2$ & \texttt{propext}, \texttt{Quot.sound} \\
-\texttt{regime2\_M0\_identity} & Thm~\ref{thm:separation}, Step~4 (Regime~2 identity) & $\forall m \in \mathbb{Z}$ & \texttt{propext}, \texttt{Quot.sound} \\
-\texttt{regime2\_M0\_strict} & Thm~\ref{thm:separation}, Step~4 ($M_0(m) < 1$) & $\forall m \ge 2$ & \texttt{propext}, \texttt{Quot.sound} \\
-\texttt{unimodality\_tcrit\_margin} & Thm~\ref{thm:separation}, Step~3 ($t_{m,\ell}^* > t_{\mathrm{crit}}(m)$) & $\forall m \ge 2, \ell \in \mathbb{Z}$ & \texttt{propext}, \texttt{Quot.sound} \\
-\texttt{t\_star\_above\_inv\_m2\_core} & Thm~\ref{thm:separation}, Step~3 ($t_{m,\ell}^* \ge 1/m^2$) & $\forall m \ge 2$ & \texttt{propext}, \texttt{Quot.sound} \\
-\texttt{schur\_monotonicity\_e2\_identity} & Lem~\ref{lem:esym-mono} ($\ell = 2$ algebraic core) & $\forall d, M, b_1, b_2 \in \mathbb{Z}$ & \texttt{propext}, \texttt{Quot.sound} \\
-\texttt{schur\_monotonicity\_e2\_strict} & Lem~\ref{lem:esym-mono} ($\ell = 2$ strictness) & $\forall d \ge 2, b_2 < b_1$ & \texttt{propext}, \texttt{Quot.sound} \\
-\texttt{choose\_absorption} & Lem~\ref{lem:esym-mono} ($k\binom{n}{k} = (n+1-k)\binom{n}{k-1}$) & $\forall n, k \ge 1 \in \mathbb{N}$ & \texttt{propext}, \texttt{Quot.sound} \\
-\texttt{elem\_sym\_derivative\_coeff\_identity} & Lem~\ref{lem:esym-mono} (all-$\ell$ derivative core) & $\forall 1 \le \ell \le d$ & \texttt{propext}, \texttt{Quot.sound} \\
-\texttt{sic\_gram\_row\_sum\_identity} & Thm~\ref{thm:exact-sic}(b) (SIC row-sum identity) & $\forall m \in \mathbb{Z}$ & \texttt{propext}, \texttt{Quot.sound} \\
-\texttt{witness\_2x3\_rational\_rc\_pass} & Cor~\ref{cor:dichotomy} ($(2,3)$ witness passes RC) & concrete $\mathbb{Q}$ & none \\
-\texttt{witness\_2x3\_rational\_violates\_rc234} & Cor~\ref{cor:dichotomy} ($(2,3)$ violates RC2,3,4) & concrete $\mathbb{Q}$ & none \\
-\texttt{witness\_3x26\_rational\_rc\_pass} & Cor~\ref{cor:dichotomy} ($(3,26)$ witness passes RC) & concrete $\mathbb{Q}$ & none \\
+\texttt{disjoint\_support\_index\_bound} & $\forall m,s,t,a\in\mathbb{N},\ s\le m-1\land t<s\land a<m \Rightarrow tm+a<m^2$ & Thm~\ref{thm:gap-closure} & \texttt{p,Q} \\
+\texttt{disjoint\_support\_blocks} & $\forall m,t_i,a_i\in\mathbb{N},\ a_1,a_2<m \land t_1m+a_1=t_2m+a_2 \Rightarrow t_1=t_2\land a_1=a_2$ & Thm~\ref{thm:gap-closure} & \texttt{p,Q} \\
+\texttt{compressed\_gamma\_num\_pos} & $\forall m,s\in\mathbb{N},\ 2\le m \land s\le m-1 \Rightarrow 2s < m^3$ & Thm~\ref{thm:gap-closure} & \texttt{p,Q} \\
+\texttt{fractional\_power\_cubic\_identity} & $\forall m,s\in\mathbb{Z},\ 4(m^3-s)^3 - m^3(2m^3-3s)^2 = s^2(3m^3-4s)$ & Thm~\ref{thm:gap-closure} & \texttt{p,Q} \\
+\texttt{fractional\_power\_cubic\_pos} & $\forall m,s\in\mathbb{Z},\ 2\le m \land 1\le s\le m-1 \Rightarrow 4(m^3-s)^3 > m^3(2m^3-3s)^2$ & Thm~\ref{thm:gap-closure} & \texttt{p,Q} \\
+\texttt{lps\_gap\_closure\_poly\_identity} & $\forall m,s\in\mathbb{Z},\ (m^2-1)^2(m^3-2s) - [m(m^3-s)^2 + m^3 - s - (2m^5-3sm^2)] = s(m^2-ms-1)$ & Thm~\ref{thm:gap-closure} & \texttt{p,Q} \\
+\texttt{lps\_gap\_closure\_margin\_pos} & $\forall m,s\in\mathbb{Z},\ 2\le m \land 1\le s\le m-1 \Rightarrow 0 < s(m-1) \le s(m^2-ms-1)$ & Thm~\ref{thm:gap-closure} & \texttt{p,Q} \\
+\texttt{rectangular\_alpha\_star\_identity} & $\forall m,n\in\mathbb{Z},\ (m+n-2)^2 - 4(m-1)(n-1) = (n-m)^2$ & Thm~\ref{thm:separation} & \texttt{p,Q} \\
+\texttt{rectangular\_alpha\_star\_strict} & $\forall m,n\in\mathbb{Z},\ m<n \Rightarrow 4(m-1)(n-1) < (m+n-2)^2$ & Thm~\ref{thm:separation} & \texttt{p,Q} \\
+\texttt{regime2\_alpha0\_strict} & $\forall m\in\mathbb{Z},\ 2\le m \Rightarrow (m-1)(m^2-1) < (m^2-1)^2$ & Thm~\ref{thm:separation} & \texttt{p,Q} \\
+\texttt{regime2\_M0\_identity} & $\forall m\in\mathbb{Z},\ (m^2+m)^2 - 4m^3 = m^2(m-1)^2$ & Thm~\ref{thm:separation} & \texttt{p,Q} \\
+\texttt{regime2\_M0\_strict} & $\forall m\in\mathbb{Z},\ 2\le m \Rightarrow 4m^3 < (m^2+m)^2$ & Thm~\ref{thm:separation} & \texttt{p,Q} \\
+\texttt{unimodality\_tcrit\_margin} & $\forall m,\ell\in\mathbb{Z},\ 2\le m \Rightarrow (m^3+m^2-m-\ell)-(m^2-\ell) = m(m-1)(m+1) > 0$ & Thm~\ref{thm:separation} & \texttt{p,Q} \\
+\texttt{t\_star\_above\_inv\_m2\_core} & $\forall m\in\mathbb{Z},\ 2\le m \Rightarrow m - 1 < m^2 - 1$ & Thm~\ref{thm:separation} & \texttt{p,Q} \\
+\texttt{schur\_monotonicity\_e2\_identity} & $\forall d,M,b_1,b_2\in\mathbb{Z},\ (d-1)[b_1(2M-db_1)-b_2(2M-db_2)] = (d-1)(b_1-b_2)(2M-d(b_1+b_2))$ & Lem~\ref{lem:esym-mono} & \texttt{p,Q} \\
+\texttt{schur\_monotonicity\_e2\_strict} & $\forall d,M,b_1,b_2\in\mathbb{Z},\ 2\le d \land b_2<b_1 \land db_1\le M \Rightarrow (d-1)b_2(2M-db_2) < (d-1)b_1(2M-db_1)$ & Lem~\ref{lem:esym-mono} & \texttt{p,Q} \\
+\texttt{choose\_absorption} & $\forall n,k\in\mathbb{N},\ 1\le k \Rightarrow k\binom{n}{k} = (n+1-k)\binom{n}{k-1}$ & Lem~\ref{lem:esym-mono} & \texttt{p,Q} \\
+\texttt{elem\_sym\_derivative\_coeff\_identity} & $\forall d,\ell\in\mathbb{N},\ 1\le \ell\le d \Rightarrow \ell(d-1)\binom{d-1}{\ell-1} = (\ell-1)d\binom{d-1}{\ell-1} + \ell\binom{d-1}{\ell}$ & Lem~\ref{lem:esym-mono} & \texttt{p,Q} \\
+\texttt{sic\_gram\_row\_sum\_identity} & $\forall m\in\mathbb{Z},\ (m+1) + (m^2-1) = m(m+1)$ & Thm~\ref{thm:exact-sic} & \texttt{p,Q} \\
+\texttt{witness\_2x3\_rational\_rc\_pass} & Concrete integer trace, $\alpha^2=1/6$, and $1000^2 < 6\cdot 409^2$ inequalities for $(2,3)$ witness & Cor~\ref{cor:dichotomy} & none \\
+\texttt{witness\_2x3\_rational\_violates\_rc234} & Concrete integer radical-bracket inequalities certifying $M^{[\ell]} > B_\ell(2,3)$ ($\ell=2,3,4$) & Cor~\ref{cor:dichotomy} & none \\
+\texttt{witness\_3x26\_rational\_rc\_pass} & Concrete integer radical-bracket inequalities certifying $M^{[1]} < 1$ for $(3,26)$ witness & Cor~\ref{cor:dichotomy} & none \\
+\texttt{witness\_3x26\_rational\_violates\_all\_orders} & Concrete integer inequalities $a,b > \frac{277}{2500}$ and $(9+\ell)250^\ell < 9\cdot 277^\ell$ ($\ell=2,\dots,9$) & Cor~\ref{cor:dichotomy} & none \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -772,22 +790,22 @@ Lean theorem name & Manuscript role & Domain & Axioms \\
 \section{Conclusion}
 \label{sec:conclusion}
 
-We have completely resolved both open problems on higher-order realignment separability criteria posed by Lupo, Aniello, and Scardicchio \cite{LAS2008} and Li, Poon, and Sze \cite{LPS2011}. By compressing the maximally entangled $(m, m^3)$ extremizer along $s = m^3 - n$ disjointly supported maximally entangled kernel vectors, Theorem~\ref{thm:gap-closure} determines $\Btilde_\ell(m, n)$ for every $2 \le m \le n$ and every $1 \le \ell \le m^2$, closing the entire Li-Poon-Sze gap window $m^3 - m/2 < n < m^3$. Through rank-one plus covariance decomposition, rank-one singular-value interlacing, Schur-concavity of $e_\ell$, a global angle-shift reduction to $t_A = 1/m$, and exact unimodality analysis, Theorem~\ref{thm:separation} establishes the closed-form separable ceiling $\Bub_\ell(m, n)$ and proves $B_\ell(m, n) \le \Bub_\ell(m, n) < \Btilde_\ell(m, n)$ unconditionally for every rectangular system $2 \le m < n$ and every order $2 \le \ell \le m^2$. Combined with Theorem~2.4 of \cite{LPS2011}, this settles the dichotomy completely: $B_\ell(m, n) < \Btilde_\ell(m, n)$ if and only if $m < n$, proving that every higher-order criterion $\RC\ell$ ($2 \le \ell \le m^2$) is strictly independent of the realignment criterion $\RC$ in every rectangular bipartite dimension. Finally, Theorem~\ref{thm:exact-sic} proves that $\Bub_\ell(m, n)$ is exact for all qubit-qudit systems $m = 2, n \ge 3$ (yielding closed-form radical values for every entry of \cite[Table~2]{LAS2008}) and for all $n \ge m^2$ whenever $\mathbb{C}^m$ admits a SIC-POVM.
+We have completely resolved both open problems on higher-order realignment separability criteria posed by Lupo, Aniello, and Scardicchio \cite{LAS2008} and Li, Poon, and Sze \cite{LPS2011}. By compressing the maximally entangled $(m, m^3)$ extremizer along $s = m^3 - n$ disjointly supported maximally entangled kernel vectors, Theorem~\ref{thm:gap-closure} determines $\Btilde_\ell(m, n)$ for every $2 \le m \le n$ and every $1 \le \ell \le m^2$, closing the entire Li-Poon-Sze gap window $m^3 - m/2 < n < m^3$. Through rank-one plus covariance decomposition, rank-one singular-value interlacing, Schur-concavity of $e_\ell$, a global angle-shift reduction to $t_A = 1/m$, and exact unimodality analysis, Theorem~\ref{thm:separation} establishes the closed-form separable upper bound $\Bub_\ell(m, n)$ and proves $B_\ell(m, n) \le \Bub_\ell(m, n) < \Btilde_\ell(m, n)$ unconditionally for every rectangular system $2 \le m < n$ and every order $2 \le \ell \le m^2$. Combined with Theorem~2.4 of \cite{LPS2011}, this settles the dichotomy completely: $B_\ell(m, n) < \Btilde_\ell(m, n)$ if and only if $m < n$, proving that every higher-order criterion $\RC\ell$ ($2 \le \ell \le m^2$) is mutually logically independent of the realignment criterion $\RC$ in every rectangular bipartite dimension. Finally, Theorem~\ref{thm:exact-sic} proves that $\Bub_\ell(m, n)$ is exact for all qubit-qudit systems $m = 2, n \ge 3$ (yielding closed-form radical values for every entry of \cite[Table~2]{LAS2008}) and for all $n \ge m^2$ whenever $\mathbb{C}^m$ admits a SIC-POVM.
 
 \appendix
 
 \section{Self-Contained Reproducibility Manifest}
 \label{app:repro}
 
-All verification scripts, tests, figure generators, and Lean~4.36.0 proofs are archived in the public MIT-licensed repository:
+All verification scripts, tests, figure generators, continuous integration configuration, and Lean~4.36.0 proofs are archived in the public MIT-licensed repository:
 \begin{center}
 \texttt{https://github.com/lluiseriksson/realignment-symmetric-separability}
 \end{center}
-Table~\ref{tab:repro-manifest} lists the exact repository artifacts, their SHA-256 digests, and the verification commands executed under continuous integration.
+Table~\ref{tab:repro-manifest} lists the exact repository artifacts, their SHA-256 digests, and the verification commands executed under GitHub Actions continuous integration.
 
 \begin{table}[ht]
 \centering
-\caption{Artifact manifest and SHA-256 digests for the verification repository.}
+\caption{Complete artifact manifest and SHA-256 digests for the verification repository.}
 \label{tab:repro-manifest}
 \small
 \begin{tabular}{@{}ll@{}}
@@ -795,16 +813,22 @@ Table~\ref{tab:repro-manifest} lists the exact repository artifacts, their SHA-2
 Repository path & SHA-256 digest (first 32 hex characters) \\
 \midrule
 \texttt{verify/verify\_zero\_float.py} & \texttt{fce18ec686b37a043836ef0a62d20306} \\
-\texttt{verify/hp\_check.py} & \texttt{b540dfa87888034f4f4708bd5a48454d} \\
-\texttt{verify/make\_figures.py} & \texttt{cc576354e286c45f67d932269a370e63} \\
-\texttt{tests/test\_adversarial.py} & \texttt{a5be49b5d587414eb04a0c86dbe0ebc5} \\
-\texttt{lean/RealignmentSeparability.lean} & \texttt{8ae75188860d205485d929bdd80a0aa0} \\
-\texttt{lean/AuditAxioms.lean} & \texttt{d9ab4c5804171ed50b6a1fea31f6607d} \\
+\texttt{verify/hp\_check.py} & \texttt{2c46a8351baa06c0357494479b8c0ed6} \\
+\texttt{verify/hp\_reference.json} & \texttt{f63a71af48b13d93859eef2615d13d39} \\
+\texttt{verify/check\_tex\_parity.py} & \texttt{8db7f0a247ff2969414a8357b715bb65} \\
+\texttt{verify/make\_figures.py} & \texttt{f1caf45bb72a34d49d0e1086fc834a22} \\
+\texttt{tests/test\_adversarial.py} & \texttt{a23057ac65c86ae7e6a7de3e40f56dac} \\
+\texttt{lean/RealignmentSeparability.lean} & \texttt{4d86d0486fc16181658af55c0709f9ed} \\
+\texttt{lean/AuditAxioms.lean} & \texttt{49df58051a19d60cec42c216c54328e9} \\
+\texttt{lean/lean-toolchain} & \texttt{582a63f8f9c5128067b688778c1051cf} \\
+\texttt{lean/lakefile.lean} & \texttt{7ff5ba46a737df5362f11eea8bdbfa98} \\
+\texttt{lean/lake-manifest.json} & \texttt{95ebf565701e1eb30c8829f200041375} \\
+\texttt{.github/workflows/ci.yml} & \texttt{82364e6f92ca649dd749a5834bf5fe10} \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-To reproduce all four verification layers from the repository root:
+To reproduce all verification layers from the repository root:
 \begin{verbatim}
 python3 verify/verify_zero_float.py
 python3 verify/hp_check.py
@@ -812,7 +836,7 @@ python3 verify/check_tex_parity.py
 pytest -v -W error tests/test_adversarial.py
 cd lean && lake build && lake env lean AuditAxioms.lean
 \end{verbatim}
-Expected terminal outputs: \nolinkurl{AST_AUDIT=(0, 0, 0)} and \nolinkurl{ZERO_FLOAT_ALL_PASS} (manifest SHA-256 prefix \nolinkurl{465b8181ac17697508f0b30046e7c8f2}), \nolinkurl{HP_ALL_PASS}, \nolinkurl{TEX_PARITY_ALL_PASS}, \texttt{13 passed}, and a Lean~4.36.0 build with zero warnings and all theorem axioms contained in $\{\texttt{propext}, \texttt{Quot.sound}\}$.
+Expected terminal outputs: \nolinkurl{AST_AUDIT=(0, 0, 0)} and \nolinkurl{ZERO_FLOAT_ALL_PASS} (manifest SHA-256 prefix \nolinkurl{465b8181ac17697508f0b30046e7c8f2}), \nolinkurl{HP_ALL_PASS}, \nolinkurl{TEX_PARITY_ALL_PASS}, \texttt{14 passed}, and a Lean~4.36.0 build with zero warnings and all $23$ declaration axioms contained in $\{\texttt{propext}, \texttt{Quot.sound}\}$.
 
 \begin{thebibliography}{99}
 

@@ -1,38 +1,52 @@
 #!/usr/bin/env python3
 """
-Automated parity verifier parsing real LaTeX table cells in paper/main.tex
-against verify/hp_reference.json and on-disk repository SHA-256 digests.
-Also enforces branding (Lluis Eriksson, zero tilde), zero em/en dashes, and single documentclass.
+Exact string-rounding parity verifier parsing real LaTeX table cells in paper/main.tex
+against 45-digit reference strings in verify/hp_reference.json (no loose tolerance:
+enforces exact half-to-even rounding to the displayed decimal/scientific places)
+and verifies on-disk SHA-256 digests of all Appendix A manifest artifacts.
+Also enforces canonical branding (Lluis Eriksson, zero tilde), zero em/en dashes,
+and single \\documentclass integrity.
 """
 from __future__ import annotations
 
+from decimal import Decimal, ROUND_HALF_EVEN
 import hashlib
 import json
 import re
 from pathlib import Path
-import mpmath as mp
-
-mp.mp.dps = 50
 
 
-def parse_tex_number(cell: str) -> tuple[mp.mpf, mp.mpf]:
-    """Parse a LaTeX decimal or scientific cell and return (value, half_ulp_tolerance)."""
+def assert_exact_tex_rounding(cell: str, ref_str: str, ctx: str) -> None:
+    """Assert that a LaTeX decimal or scientific cell equals the exact rounded value of ref_str."""
     s = cell.strip()
+    val = Decimal(ref_str)
+
     m_sci = re.fullmatch(r"\$([0-9]+\.[0-9]+)\s*\\times\s*10\^\{(-?[0-9]+)\}\$", s)
     if m_sci:
-        mant, exp = m_sci.group(1), int(m_sci.group(2))
-        dec_places = len(mant.split(".")[1])
-        val = mp.mpf(mant) * (mp.mpf(10) ** exp)
-        tol = mp.mpf("0.55") * (mp.mpf(10) ** (exp - dec_places))
-        return val, tol
+        mant_tex, exp_tex = m_sci.group(1), int(m_sci.group(2))
+        dec_places = len(mant_tex.split(".")[1])
+        scaled = val * (Decimal(10) ** (-exp_tex))
+        q = Decimal(10) ** (-dec_places)
+        expected_mant = format(scaled.quantize(q, rounding=ROUND_HALF_EVEN), "f")
+        assert mant_tex == expected_mant, (
+            f"Exact scientific rounding mismatch at {ctx}: "
+            f"tex={cell!r} vs expected=${expected_mant} \\times 10^{{{exp_tex}}}$ (ref={ref_str})"
+        )
+        return
+
     m_dec = re.fullmatch(r"([0-9]+\.[0-9]+)", s)
     if m_dec:
-        num = m_dec.group(1)
-        dec_places = len(num.split(".")[1])
-        val = mp.mpf(num)
-        tol = mp.mpf("0.55") * (mp.mpf(10) ** (-dec_places))
-        return val, tol
-    raise ValueError(f"Unparseable numeric LaTeX cell: {cell!r}")
+        num_tex = m_dec.group(1)
+        dec_places = len(num_tex.split(".")[1])
+        q = Decimal(10) ** (-dec_places)
+        expected = format(val.quantize(q, rounding=ROUND_HALF_EVEN), "f")
+        assert num_tex == expected, (
+            f"Exact decimal rounding mismatch at {ctx}: "
+            f"tex={num_tex!r} vs expected={expected!r} (ref={ref_str})"
+        )
+        return
+
+    raise ValueError(f"Unparseable numeric LaTeX cell at {ctx}: {cell!r}")
 
 
 def extract_table_body(tex: str, label: str) -> list[list[str]]:
@@ -73,24 +87,20 @@ def main() -> None:
     for bad in ("--", "\u2014", "\u2013"):
         assert bad not in tex, f"Prohibited dash sequence {bad!r} found in paper/main.tex"
 
-    # 2. Parse Table 1 (tab:benchmarks) and compare every cell against hp_reference.json
+    # 2. Parse Table 1 (tab:benchmarks) and enforce EXACT rounded string equality on all 120 cells
     ref_t1 = {(r["m"], r["n"], r["l"]): r for r in ref["table1"]}
     t1_rows = extract_table_body(tex, "tab:benchmarks")
-    assert len(t1_rows) >= 20, f"Too few Table 1 rows parsed: {len(t1_rows)}"
+    assert len(t1_rows) == len(ref_t1) == 24, f"Expected 24 Table 1 rows, got {len(t1_rows)}"
     t1_cells_checked = 0
     for cells in t1_rows:
         assert len(cells) == 8, f"Expected 8 columns in Table 1, got {cells}"
         m, n, ell = int(cells[0]), int(cells[1]), int(cells[2])
-        assert (m, n, ell) in ref_t1, f"Row {(m, n, ell)} missing from hp_reference.json"
         r = ref_t1[(m, n, ell)]
         for col_idx, key in [(3, "t_opt"), (4, "B_ub"), (5, "tilde_B"), (6, "gap"), (7, "ratio")]:
-            val, tol = parse_tex_number(cells[col_idx])
-            expected = mp.mpf(r[key])
-            diff = abs(val - expected)
-            assert diff <= tol, f"Table 1 mismatch at {(m, n, ell)} {key}: tex={cells[col_idx]} vs ref={r[key]} (diff={diff}, tol={tol})"
+            assert_exact_tex_rounding(cells[col_idx], r[key], f"Table1({m},{n},{ell}).{key}")
             t1_cells_checked += 1
 
-    # 3. Parse Table 2 (tab:las-table2) and compare against hp_reference.json
+    # 3. Parse Table 2 (tab:las-table2) and enforce EXACT rounded string equality on all 9 numeric cells
     ref_t2 = {r["l"]: r for r in ref["las_table2"]}
     t2_rows = extract_table_body(tex, "tab:las-table2")
     assert len(t2_rows) == 3, f"Expected 3 rows in Table 2, got {len(t2_rows)}"
@@ -100,18 +110,15 @@ def main() -> None:
         ell = int(cells[0])
         r = ref_t2[ell]
         for col_idx, key in [(2, "B_23_exact"), (4, "tilde_B_23"), (5, "naive")]:
-            val, tol = parse_tex_number(cells[col_idx])
-            expected = mp.mpf(r[key])
-            diff = abs(val - expected)
-            assert diff <= tol, f"Table 2 mismatch at l={ell} {key}: tex={cells[col_idx]} vs ref={r[key]}"
+            assert_exact_tex_rounding(cells[col_idx], r[key], f"Table2(l={ell}).{key}")
             t2_cells_checked += 1
 
     # 4. Parse Table 4 (tab:repro-manifest) and verify on-disk SHA-256 prefixes
     m_rows = extract_table_body(tex, "tab:repro-manifest")
-    assert len(m_rows) >= 6, f"Expected >=6 rows in manifest table, got {len(m_rows)}"
+    assert len(m_rows) >= 10, f"Expected >=10 rows in manifest table, got {len(m_rows)}"
     hashes_checked = 0
     for cells in m_rows:
-        rel_path = re.sub(r"\\texttt\{|\}", "", cells[0]).replace(r"\_", "_").strip()
+        rel_path = re.sub(r"\\texttt\{|\\nolinkurl\{|\}", "", cells[0]).replace(r"\_", "_").strip()
         hex_prefix = re.sub(r"\\texttt\{|\}", "", cells[1]).strip()
         full_path = repo_root / rel_path
         assert full_path.is_file(), f"Manifest file not found: {full_path}"
@@ -119,8 +126,8 @@ def main() -> None:
         assert actual.startswith(hex_prefix), f"SHA-256 mismatch for {rel_path}: tex={hex_prefix} vs actual={actual[:32]}"
         hashes_checked += 1
 
-    print(f"Table 1 parity OK: {len(t1_rows)} rows, {t1_cells_checked} cells verified")
-    print(f"Table 2 parity OK: {len(t2_rows)} rows, {t2_cells_checked} cells verified")
+    print(f"Table 1 EXACT rounding parity OK: {len(t1_rows)} rows, {t1_cells_checked} cells verified")
+    print(f"Table 2 EXACT rounding parity OK: {len(t2_rows)} rows, {t2_cells_checked} cells verified")
     print(f"Manifest SHA-256 parity OK: {hashes_checked} files verified")
     print("TEX_PARITY_ALL_PASS")
 

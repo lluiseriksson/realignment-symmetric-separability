@@ -22,3 +22,4 @@ import RealignmentSeparability
 #print axioms RealignmentSeparability.witness_2x3_rational_rc_pass
 #print axioms RealignmentSeparability.witness_2x3_rational_violates_rc234
 #print axioms RealignmentSeparability.witness_3x26_rational_rc_pass
+#print axioms RealignmentSeparability.witness_3x26_rational_violates_all_orders

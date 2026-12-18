@@ -171,23 +171,30 @@ def make_fig2(out_dir: Path) -> None:
     cbar = fig.colorbar(cf, ax=ax, pad=0.02)
     cbar.set_label(r"$\Phi_{2, 2}(t_A, t_B)$", fontsize=9.5)
 
-    # Plot angle-shift trajectories theta_B - theta_A = delta (shifted left to t_A = 1/2)
+    # Plot feasible piecewise trajectories of Section 4.2:
+    # (i) Case 3 & Case 2 diagonal: theta_B - theta_A = delta <= 0 (t_B >= t_A), pushing onto t_A = 1/2
     thetaA_max = math.acos(math.sqrt(0.5))
-    for delta in (-0.30, -0.15, 0.0, 0.14):
-        thA = np.linspace(max(0.08, -delta + 0.05), thetaA_max, 50)
+    for delta in (-0.34, -0.18, 0.0):
+        thA = np.linspace(max(0.08, -delta + 0.04), thetaA_max, 50)
         thB = thA + delta
         mask = (thB >= 0.0) & (np.cos(thB) ** 2 >= 1.0 / 3.0)
         if np.sum(mask) >= 5:
             x_tr = np.cos(thA[mask]) ** 2
             y_tr = np.cos(thB[mask]) ** 2
-            ax.plot(x_tr, y_tr, color="#ffffff", linewidth=1.35, linestyle="--", alpha=0.9)
-            # Arrow pointing toward decreasing t_A (increasing theta_A)
+            ax.plot(x_tr, y_tr, color="#ffffff", linewidth=1.35, linestyle="--", alpha=0.92)
             mid = len(x_tr) // 2
-            if mid + 1 < len(x_tr):
+            if mid + 2 < len(x_tr):
                 ax.annotate(
                     "", xy=(x_tr[mid + 2], y_tr[mid + 2]), xytext=(x_tr[mid], y_tr[mid]),
                     arrowprops=dict(arrowstyle="->", color="#ffffff", lw=1.3),
                 )
+    # (ii) Case 1 (theta_B >= theta_A^{max}, i.e., t_B <= 1/2): horizontal arrows at fixed t_B onto t_A = 1/2
+    for tb_h in (0.44, 0.37):
+        ax.plot([0.50, 0.94], [tb_h, tb_h], color="#ffe082", linewidth=1.3, linestyle="-.", alpha=0.92)
+        ax.annotate(
+            "", xy=(0.68, tb_h), xytext=(0.76, tb_h),
+            arrowprops=dict(arrowstyle="->", color="#ffe082", lw=1.3),
+        )
 
     t_opt_22 = float(t_star_mp(2, 2))
     ax.scatter([0.5], [t_opt_22], color="#e63946", edgecolor="#ffffff",

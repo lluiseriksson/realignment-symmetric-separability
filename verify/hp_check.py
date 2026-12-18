@@ -160,11 +160,11 @@ def verify_tables():
             gap = tb - bub
         table1.append({
             "m": m, "n": n, "l": l,
-            "t_opt": mp.nstr(topt, 12),
-            "B_ub": mp.nstr(bub, 12),
-            "tilde_B": mp.nstr(tb, 12),
-            "gap": mp.nstr(gap, 12),
-            "ratio": mp.nstr(bub / tb, 10),
+            "t_opt": mp.nstr(topt, 45),
+            "B_ub": mp.nstr(bub, 45),
+            "tilde_B": mp.nstr(tb, 45),
+            "gap": mp.nstr(gap, 45),
+            "ratio": mp.nstr(bub / tb, 45),
         })
 
     # Table 2: LAS (2008) 2x3 exact comparison
@@ -180,13 +180,29 @@ def verify_tables():
         exact_b, topt = B_ub_mp(2, 3, l)
         las_table2.append({
             "l": l,
-            "naive": mp.nstr(naive, 10),
-            "tilde_B_23": mp.nstr(tb, 10),
-            "B_23_exact": mp.nstr(exact_b, 10),
+            "naive": mp.nstr(naive, 45),
+            "tilde_B_23": mp.nstr(tb, 45),
+            "B_23_exact": mp.nstr(exact_b, 45),
             "las_naive": las_ref[l][0],
             "las_tilde": las_ref[l][1],
             "las_sep": las_ref[l][2],
         })
+
+    # Verify genuine pointwise non-monotonicity of Phi_{3,2}(t_A, t_B) in t_A at t_B = 9/10
+    def phi_2var_mp(m: int, l: int, tA: mp.mpf, tB: mp.mpf) -> mp.mpf:
+        d = m * m
+        s0 = mp.sqrt(tA * tB)
+        sc = mp.sqrt((1 - tA) * (1 - tB))
+        M = s0 + sc
+        if s0 >= M / d:
+            return e_l_one_plus_equal_mp(s0, sc / (d - 1), d, l)
+        return mp.binomial(d, l) * (M / d) ** l
+
+    phi_a = phi_2var_mp(3, 2, mp.mpf(1) / 3, mp.mpf(9) / 10)
+    phi_b = phi_2var_mp(3, 2, mp.mpf(2) / 5, mp.mpf(9) / 10)
+    phi_c = phi_2var_mp(3, 2, mp.mpf(1) / 2, mp.mpf(9) / 10)
+    assert phi_a < phi_b and phi_b > phi_c
+    assert abs(phi_c - mp.mpf(11) / 64) < mp.mpf("1e-45")
 
     # Verify gap closure matrices directly at floating-point machine precision
     gap_matrix_checks = []

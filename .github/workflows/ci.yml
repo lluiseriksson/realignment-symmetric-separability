@@ -49,7 +49,7 @@ jobs:
           out = pathlib.Path("audit_out.txt").read_text(encoding="utf-8")
           allowed = {"propext", "Quot.sound"}
           lines = [ln.strip() for ln in out.splitlines() if ln.strip()]
-          assert len(lines) == 22, f"Expected 22 audited theorems, got {len(lines)}"
+          assert len(lines) == 23, f"Expected 23 audited theorems, got {len(lines)}"
           for ln in lines:
               m = re.search(r"depends on axioms: \[(.*?)\]", ln)
               if m:

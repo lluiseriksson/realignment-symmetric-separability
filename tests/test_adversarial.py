@@ -206,3 +206,17 @@ def test_angle_shift_reduction_to_tA_equals_1_over_m():
                     else:
                         val = float(hp.mp.binomial(d, l) * (M / d) ** l)
                     assert val <= bub + 1e-14
+
+
+def test_pointwise_nonmonotonicity_in_tA_at_tB_0_9():
+    """Verify genuine pointwise non-monotonicity of Phi_{3,2}(tA, 0.9) in tA above 1/3."""
+    def phi32(tA: float, tB: float) -> float:
+        s0 = np.sqrt(tA * tB)
+        sc = np.sqrt((1.0 - tA) * (1.0 - tB))
+        return float(hp.e_l_one_plus_equal_mp(s0, sc / 8.0, 9, 2))
+
+    v1 = phi32(1.0 / 3.0, 0.9)
+    v2 = phi32(0.4, 0.9)
+    v3 = phi32(0.5, 0.9)
+    assert v1 < v2 and v2 > v3
+    assert abs(v3 - 11.0 / 64.0) < 1e-14

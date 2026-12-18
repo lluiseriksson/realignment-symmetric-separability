@@ -353,12 +353,29 @@ theorem witness_2x3_rational_violates_rc234 :
         < 4860000 * (40824 * 197 * 197 * 197)) := by
   decide
 
-/-- Exact integer certification for the (3, 26) compressed rational witness (lambda = 9983/10000):
+/-- Exact integer certification for the (3, 26) rational-weight compressed witness (lambda = 9983/10000):
     passes RC strictly (1/sqrt(78) + 8*(9983/10000)*5/(26*sqrt(3)) < 1). -/
 theorem witness_3x26_rational_rc_pass :
     (100000 ^ 2 < 78 * 11323 ^ 2)
     ∧ (100000 ^ 2 < 3 * 57736 ^ 2)
     ∧ (11323 * 260000 + 8 * 9983 * 5 * 57736 < 260000 * 100000) := by
+  decide
+
+/-- Exact integer certification that the (3, 26) rational-weight compressed witness
+    strictly violates B_l^{ub}(3, 26) <= C(9, l) * 10^{-l} * (1 + l/9) simultaneously
+    for all orders l in {2, ..., 9}, via a = 1/sqrt(78) > 277/2500,
+    b = 49915/(260000*sqrt(3)) > 277/2500, and (277/250)^l > 1 + l/9. -/
+theorem witness_3x26_rational_violates_all_orders :
+    (78 * 277 ^ 2 < 2500 ^ 2)
+    ∧ (3 * (277 * 260000) ^ 2 < (49915 * 2500) ^ 2)
+    ∧ ((9 + 2) * 250 ^ 2 < 9 * 277 ^ 2)
+    ∧ ((9 + 3) * 250 ^ 3 < 9 * 277 ^ 3)
+    ∧ ((9 + 4) * 250 ^ 4 < 9 * 277 ^ 4)
+    ∧ ((9 + 5) * 250 ^ 5 < 9 * 277 ^ 5)
+    ∧ ((9 + 6) * 250 ^ 6 < 9 * 277 ^ 6)
+    ∧ ((9 + 7) * 250 ^ 7 < 9 * 277 ^ 7)
+    ∧ ((9 + 8) * 250 ^ 8 < 9 * 277 ^ 8)
+    ∧ ((9 + 9) * 250 ^ 9 < 9 * 277 ^ 9) := by
   decide
 
 end RealignmentSeparability
